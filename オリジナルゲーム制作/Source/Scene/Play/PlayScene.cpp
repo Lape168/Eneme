@@ -6,6 +6,7 @@
 #include "../../Collision/Collision.h"
 #include "../../Bullet/BulletManager.h"
 #include "../../Enemy/EnemyManager.h"
+#include "../../Weapon/Sword.h"
 
 
 void InitPlayScene()
@@ -21,6 +22,9 @@ void InitPlayScene()
 
 	//敵を初期化
 	InitEnemy();
+
+	//剣を初期化
+	InitSword();
 	
 	// カメラ初期化
 	InitCamera();
@@ -36,6 +40,9 @@ void LoadPlayScene()
 
 	//弾をロード
 	LoadBullet();
+
+	//剣をロード
+	LoadSword();
 
 	//敵をロード
 	LoadEnemy();
@@ -64,6 +71,9 @@ void StepPlayScene()
 	//弾ステップ
 	StepBullet();
 
+	//剣ステップ
+	StepSword();
+
 	//敵ステップ
 	StepEnemy();
 }
@@ -79,6 +89,9 @@ void UpdatePlayScene()
 
 	//敵を更新
 	UpdateEnemy();
+
+	//剣を更新
+	UpdateSword();
 
 	// 当たり判定
 	CheckCollision();
@@ -98,6 +111,9 @@ void DrawPlayScene()
 	//敵を描画
 	DrawEnemy();
 
+	//剣を描画
+	DrawSword();
+
 	// カメラ描画
 	DrawCamera();
 }
@@ -115,4 +131,7 @@ void FinPlayScene()
 
 	//敵を終了
 	FinEnemy();
+
+	//剣を終了
+	FinSword();
 }

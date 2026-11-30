@@ -74,3 +74,4 @@ void PlayerHitBreakBlockY(MapChipData mapChipData);
 
 void PlayerHitNomalEnemy();
 void PlayerHitSwordEnemy();
+void PlayerHitSword();

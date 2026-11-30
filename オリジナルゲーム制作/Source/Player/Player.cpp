@@ -447,3 +447,8 @@ void PlayerHitSwordEnemy()
 	PlayerDead();
 }
 
+void PlayerHitSword()
+{
+	PlayerDead();
+}
+

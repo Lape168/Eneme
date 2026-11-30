@@ -6,6 +6,7 @@
 #include "../Enemy/SwordEnemy.h"
 #include "../Bullet/BulletManager.h"
 #include "../Bullet/StraightBullet.h"
+#include "../Weapon/Sword.h"
 #include "../Map/Block.h"
 #include "../Map//MapManager.h"
 #include <math.h>
@@ -315,6 +316,33 @@ void CheckPlayerBulletHitSwordEnemy()
 	}
 }
 
+void CheckPlayerHitSword()
+{
+	PlayerData* player = GetPlayer();
+	SwordData* sword = GetSword();
+
+	float playerleft = player->pos.x;
+	float playerright = player->pos.x + player->boxCollision.height;
+	float playertop = player->pos.y;
+	float playerbottom = player->pos.y + player->boxCollision.width;
+
+	float swordleft = sword->pos.x;
+	float swordright = sword->pos.x + sword->boxCollision.height;
+	float swordtop = sword->pos.y;
+	float swordbottom = sword->pos.y + sword->boxCollision.width;
+
+	if (player->active == true)
+	{
+		if (playerright > swordleft && playerleft < swordright)
+		{
+			if (playerbottom > swordtop && playertop < swordbottom)
+			{
+				PlayerHitSword();
+			}
+		}
+	}
+}
+
 void CheckCollision()
 {
 	// プレイヤーとマップの当たり判定
@@ -331,4 +359,6 @@ void CheckCollision()
 	CheckPlayerBulletHitNomalEnemy();
 	//プレイヤーの撃った弾とソード敵の当たり判定
 	CheckPlayerBulletHitSwordEnemy();
+	//プレイヤーと剣の当たり判定
+	CheckPlayerHitSword();
 }
