@@ -2,9 +2,6 @@
 #include "DxLib.h"
 #include "../Enemy/SwordEnemy.h"
 
-#define SWORD_BOX_COLLISION_WIDTH (5)
-#define SWORD_BOX_COLLISION_HEIGHT (40)
-
 SwordData g_SwordData = { 0 };
 
 void InitSword()
@@ -31,13 +28,12 @@ void StepSword()
 {
 	SwordEnemyData* sword = GetSwordEnemy();
 
-	g_SwordData.pos.x = sword->pos.x + 30;
+	g_SwordData.pos.x = sword->pos.x + 2;
 	g_SwordData.pos.y = sword->pos.y + 15;
 }
 
 void UpdateSword()
 {
-
 	// ˆÚ“®ˆ—
 	g_SwordData.pos.x += g_SwordData.move.x;
 	g_SwordData.pos.y += g_SwordData.move.y;
@@ -46,13 +42,13 @@ void UpdateSword()
 
 	if (!sword->frozen)
 	{
-		g_SwordData.rote += 0.07;
+		g_SwordData.rad += 0.07;
 	}
 }
 
 void DrawSword()
 {
-	DrawRotaGraph(g_SwordData.pos.x, g_SwordData.pos.y, 1.2, g_SwordData.rote, g_SwordData.handle, TRUE);
+	DrawRotaGraph(g_SwordData.pos.x + SWORD_BOXCOLLISION_OFFEST_X, g_SwordData.pos.y + SWORD_BOXCOLLISION_OFFEST_Y, 1.0, g_SwordData.rad, g_SwordData.handle, TRUE);
 }
 
 void FinSword()

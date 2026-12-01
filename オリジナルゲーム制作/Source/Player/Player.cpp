@@ -277,6 +277,11 @@ PlayerData* GetPlayer()
 	return &g_PlayerData;
 }
 
+PlayerData* GetPrevPlayer()
+{
+	return &g_PrevPlayerData;
+}
+
 void PlayerHitNormalBlockX(MapChipData mapChipData)
 {
 	PlayerData player = g_PlayerData;

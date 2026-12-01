@@ -10,6 +10,73 @@
 #include "../Map/Block.h"
 #include "../Map//MapManager.h"
 #include <math.h>
+#include <cmath>
+
+bool CheckRotRectAndRect(
+	float rotX,      // 回転矩形中心X
+	float rotY,      // 回転矩形中心Y
+	float rotW,
+	float rotH,
+	float angle,     // ラジアン
+
+	float rectX,     // 非回転矩形左上X
+	float rectY,
+	float rectW,
+	float rectH)
+{
+	// 回転矩形のローカル空間へ変換する行列
+	float cosA = cosf(-angle);
+	float sinA = sinf(-angle);
+
+	// AABBの4頂点
+	float px[4] =
+	{
+		rectX,
+		rectX + rectW,
+		rectX + rectW,
+		rectX
+	};
+
+	float py[4] =
+	{
+		rectY,
+		rectY,
+		rectY + rectH,
+		rectY + rectH
+	};
+
+	// 変換後のAABBを作る
+	float minX = 999999.0f;
+	float maxX = -999999.0f;
+	float minY = 999999.0f;
+	float maxY = -999999.0f;
+
+	for (int i = 0; i < 4; i++)
+	{
+		float dx = px[i] - rotX;
+		float dy = py[i] - rotY;
+
+		float lx = dx * cosA - dy * sinA;
+		float ly = dx * sinA + dy * cosA;
+
+		if (lx < minX) minX = lx;
+		if (lx > maxX) maxX = lx;
+		if (ly < minY) minY = ly;
+		if (ly > maxY) maxY = ly;
+	}
+
+	// 回転矩形はローカル空間では普通の矩形
+	float leftA = -rotW * 0.5f;
+	float rightA = rotW * 0.5f;
+	float topA = -rotH * 0.5f;
+	float bottomA = rotH * 0.5f;
+
+	return
+		leftA < maxX &&
+		rightA > minX &&
+		topA < maxY &&
+		bottomA > minY;
+}
 
 // 矩形と点の当たり判定
 // 引数
@@ -100,7 +167,7 @@ bool CheckCirclePoint(float circlePosX, float circlePosY, float circleRadius, fl
 	return false;
 }
 
-// 円と点の当たり判定
+// 円と円の当たり判定
 // 引数
 // circleA_PosX:円Aの中心座標（X）
 // circleA_PosY:円Aの中心座用（Y）
@@ -320,6 +387,7 @@ void CheckPlayerHitSword()
 {
 	PlayerData* player = GetPlayer();
 	SwordData* sword = GetSword();
+	SwordEnemyData* swordenemy = GetSwordEnemy();
 
 	float playerleft = player->pos.x;
 	float playerright = player->pos.x + player->boxCollision.height;
@@ -331,14 +399,21 @@ void CheckPlayerHitSword()
 	float swordtop = sword->pos.y;
 	float swordbottom = sword->pos.y + sword->boxCollision.width;
 
-	if (player->active == true)
+	if (CheckRotRectAndRect(
+		sword->pos.x + SWORD_BOXCOLLISION_OFFEST_X + sword->boxCollision.width / 2,
+		sword->pos.y + SWORD_BOXCOLLISION_OFFEST_Y + sword->boxCollision.height / 2,
+		sword->boxCollision.width,
+		sword->boxCollision.height,
+		sword->rad,
+		player->pos.x,
+		player->pos.y,
+		player->boxCollision.width,
+		player->boxCollision.height)
+		)
 	{
-		if (playerright > swordleft && playerleft < swordright)
+		if (!swordenemy->frozen)
 		{
-			if (playerbottom > swordtop && playertop < swordbottom)
-			{
-				PlayerHitSword();
-			}
+			PlayerHitSword();
 		}
 	}
 }
@@ -352,9 +427,9 @@ void CheckCollision()
 	//ソード敵とマップの当たり判定
 	CheckMapSwordEnemyCollision();
 	//通常敵とプレイヤーの当たり判定
-	CheckPlayerHitNomalEnemy();
+//	CheckPlayerHitNomalEnemy();
 	//ソード敵とプレイヤーの当たり判定
-	CheckPlayerHitSwordEnemy();
+//	CheckPlayerHitSwordEnemy();
 	//プレイヤーの撃った弾と通常敵の当たり判定
 	CheckPlayerBulletHitNomalEnemy();
 	//プレイヤーの撃った弾とソード敵の当たり判定

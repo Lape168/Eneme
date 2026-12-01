@@ -58,6 +58,9 @@ void StartPlayScene()
 
 	//敵を開始
 	StartEnemy();
+
+	//剣を開始
+	StartSword();
 }
 
 void StepPlayScene()

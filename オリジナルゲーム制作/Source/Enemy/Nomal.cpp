@@ -154,6 +154,33 @@ void UpdateNomalEnemy()
 		g_NomalEnemyData.frozen = false;
 	}
 
+	PlayerData* player = GetPlayer();
+
+	//プレイヤーより右にいると左を向く
+	if (player->pos.x < g_NomalEnemyData.pos.x)
+	{
+		if (g_NomalEnemyData.frozen == true) //凍っている
+		{
+
+		}
+		else //凍っていない
+		{
+			g_NomalEnemyData.isTurn = true;
+		}
+	}
+	//プレイヤーより左にいると右を向く
+	if (player->pos.x >= g_NomalEnemyData.pos.x)
+	{
+		if (g_NomalEnemyData.frozen == true) //凍っている
+		{
+
+		}
+		else //凍っていない
+		{
+			g_NomalEnemyData.isTurn = false;
+		}
+	}
+
 	//移動処理
 	g_NomalEnemyData.pos.x += g_NomalEnemyData.move.x;
 	g_NomalEnemyData.pos.y += g_NomalEnemyData.move.y;
@@ -164,9 +191,9 @@ void DrawNomalEnemy()
 	PlayerData* player = GetPlayer();
 
 	//プレイヤーより右にいると左を向く
-	if (player->pos.x < g_NomalEnemyData.pos.x)
+	if (g_NomalEnemyData.isTurn)
 	{
-		if (g_NomalEnemyData.frozen == true) //凍っている
+		if (g_NomalEnemyData.frozen) //凍っている
 		{
 			DrawGraph(g_NomalEnemyData.pos.x, g_NomalEnemyData.pos.y - 25, g_EnemyMotion.frozenL, TRUE);
 		}
@@ -176,9 +203,9 @@ void DrawNomalEnemy()
 		}
 	}
 	//プレイヤーより左にいると右を向く
-	if (player->pos.x >= g_NomalEnemyData.pos.x)
+	if (!g_NomalEnemyData.isTurn)
 	{
-		if (g_NomalEnemyData.frozen == true) //凍っている
+		if (g_NomalEnemyData.frozen) //凍っている
 		{
 			DrawGraph(g_NomalEnemyData.pos.x, g_NomalEnemyData.pos.y - 25, g_EnemyMotion.frozenR, TRUE);
 		}

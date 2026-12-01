@@ -30,7 +30,7 @@ void InitSwordEnemy()
 	g_SwordEnemyData.pos.y = SWORD_ENEMY_DEFAULT_POS_Y;
 	g_SwordEnemyData.move.x = 0;
 	g_SwordEnemyData.move.y = 0;
-	g_SwordEnemyData.frozenTime = 0; 
+	g_SwordEnemyData.frozenTime = 0;
 }
 
 void StartSwordEnemy()
@@ -66,13 +66,19 @@ void StepSwordEnemy()
 	g_PrevSwordEnemyData = g_SwordEnemyData;
 
 	PlayerData* player = GetPlayer();
+	PlayerData* prevplayer = GetPrevPlayer();
+
+	float diffx = player->pos.x - prevplayer->pos.x;
+
+	float diffy = player->pos.y - prevplayer->pos.y;
+
 	//プレイヤーと同じ動きをさせる処理 + 凍っていたら動きを0に
 
 	if (IsInputKey(KEY_LEFT))
 	{
 		if (!g_SwordEnemyData.frozen)
 		{
-			g_SwordEnemyData.move.x = -SWORD_ENEMY_MOVE_SPEED / 2;
+			g_SwordEnemyData.move.x = diffx;
 		}
 		else
 		{
@@ -83,11 +89,11 @@ void StepSwordEnemy()
 	{
 		if (!g_SwordEnemyData.frozen)
 		{
-			g_SwordEnemyData.move.x = SWORD_ENEMY_MOVE_SPEED / 2;
+			g_SwordEnemyData.move.x -= diffx;
 		}
 		else
 		{
-			g_SwordEnemyData.move.x = 0;
+			g_SwordEnemyData.move.x -= 0;
 		}
 	}
 
@@ -95,7 +101,7 @@ void StepSwordEnemy()
 	{
 		if (!g_SwordEnemyData.frozen)
 		{
-			g_SwordEnemyData.move.y -= SWORD_ENEMY_JUMP_POWER;
+			g_SwordEnemyData.move.y -= diffy;
 		}
 		else
 		{
@@ -135,7 +141,7 @@ void StepSwordEnemy()
 	}
 
 	//凍っている時間の処理
-	if (g_SwordEnemyData.frozen == true)
+	if (g_SwordEnemyData.frozen)
 	{
 		g_SwordEnemyData.frozenTime--;
 	}
@@ -143,6 +149,8 @@ void StepSwordEnemy()
 
 void UpdateSwordEnemy()
 {
+	PlayerData* player = GetPlayer();
+
 	// 上昇しているもしくは落ちている場合は空中フラグを立てる
 	if (g_SwordEnemyData.move.y < 0.0f || g_SwordEnemyData.move.y > SWORD_ENEMY_GRAVITY)
 	{
@@ -152,6 +160,31 @@ void UpdateSwordEnemy()
 	if (g_SwordEnemyData.frozenTime <= 0)
 	{
 		g_SwordEnemyData.frozen = false;
+	}
+
+	//プレイヤーより右にいると左を向く
+	if (player->pos.x < g_SwordEnemyData.pos.x)
+	{
+		if (g_SwordEnemyData.frozen) //凍っている
+		{
+
+		}
+		else //凍っていない
+		{
+			g_SwordEnemyData.isTurn = true;
+		}
+	}
+	//プレイヤーより左にいると右を向く
+	if (player->pos.x >= g_SwordEnemyData.pos.x)
+	{
+		if (g_SwordEnemyData.frozen) //凍っている
+		{
+
+		}
+		else //凍っていない
+		{
+			g_SwordEnemyData.isTurn = false;
+		}
 	}
 
 	//移動処理
@@ -164,9 +197,9 @@ void DrawSwordEnemy()
 	PlayerData* player = GetPlayer();
 
 	//プレイヤーより右にいると左を向く
-	if (player->pos.x < g_SwordEnemyData.pos.x)
+	if (g_SwordEnemyData.isTurn)
 	{
-		if (g_SwordEnemyData.frozen == true) //凍っている
+		if (g_SwordEnemyData.frozen) //凍っている
 		{
 			DrawGraph(g_SwordEnemyData.pos.x, g_SwordEnemyData.pos.y - 25, g_EnemyMotion.frozenL, TRUE);
 		}
@@ -176,9 +209,9 @@ void DrawSwordEnemy()
 		}
 	}
 	//プレイヤーより左にいると右を向く
-	if (player->pos.x >= g_SwordEnemyData.pos.x)
+	if (!g_SwordEnemyData.isTurn)
 	{
-		if (g_SwordEnemyData.frozen == true) //凍っている
+		if (g_SwordEnemyData.frozen) //凍っている
 		{
 			DrawGraph(g_SwordEnemyData.pos.x, g_SwordEnemyData.pos.y - 25, g_EnemyMotion.frozenR, TRUE);
 		}

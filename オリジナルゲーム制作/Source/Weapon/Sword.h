@@ -2,11 +2,16 @@
 #include "DxLib.h"
 #include "../Collision/Collision.h"
 
+#define SWORD_BOX_COLLISION_WIDTH (5)
+#define SWORD_BOX_COLLISION_HEIGHT (40)
+#define SWORD_BOXCOLLISION_OFFEST_X (28)
+#define SWORD_BOXCOLLISION_OFFEST_Y (0)
+
 struct SwordData
 {
 	bool active;
 	int handle;
-	float rote;
+	float rad;
 	VECTOR pos;
 	VECTOR move;
 	BoxCollision boxCollision;
@@ -21,7 +26,5 @@ void DrawSword();
 void FinSword();
 
 SwordData* GetSword();
-
-//“–‚½‚è”»’è
 
 
