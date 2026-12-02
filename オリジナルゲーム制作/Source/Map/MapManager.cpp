@@ -3,6 +3,7 @@
 #include "MapChip.h"
 #include "Block.h"
 #include "BreakBlock.h"
+#include "Net.h"
 #include "../Player/Player.h"
 #include "../Enemy/EnemyManager.h"
 #include "../Enemy/Nomal.h"
@@ -76,6 +77,9 @@ void ChceckMapPlayerCollision()
 			case BREAK_BLOCK:
 				PlayerHitBreakBlockX(mapChipData);
 				break;
+			case NET:
+				PlayerHitNetX(mapChipData);
+				break;
 			}
 		}
 	}
@@ -102,6 +106,9 @@ void ChceckMapPlayerCollision()
 				break;
 			case BREAK_BLOCK:
 				PlayerHitBreakBlockY(mapChipData);
+				break;
+			case NET:
+				PlayerHitNetY(mapChipData);
 				break;
 			}
 		}

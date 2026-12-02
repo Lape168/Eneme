@@ -429,6 +429,79 @@ void PlayerHitBreakBlockY(MapChipData mapChipData)
 	}
 }
 
+void PlayerHitNetX(MapChipData mapChipData)
+{
+	PlayerData player = g_PlayerData;
+	NetData* net = mapChipData.Ndata;
+	const float POS_OFFSET = PLAYER_MAP_COLLISION_OFFSET;
+	const float SIZE_OFFSET = PLAYER_MAP_COLLISION_OFFSET * 2;
+
+	// ターンフラグは前回のものにしないと反転した分ずれる
+	player.isTurn = g_PrevPlayerData.isTurn;
+
+	// Y移動を戻し、横に当たっているかチェック
+	player.pos.x = g_PlayerData.pos.x;
+	player.pos.y = g_PrevPlayerData.pos.y;
+
+	// 当たり判定のボックス計算
+	float x, y, w, h;
+	CalcBoxCollision(player, x, y, w, h);
+
+	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET,
+		net->pos.x, net->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
+	{
+		// 左からあたったか
+		if (player.move.x > 0.0f)
+		{
+			// 左に押し出す
+			g_PlayerData.pos.x -= (x + w) - net->pos.x;
+		}
+		// 右からあたったか
+		else if (player.move.x < 0.0f)
+		{
+			// 右に押し出す
+			g_PlayerData.pos.x += (net->pos.x + MAP_CHIP_WIDTH) - x;
+		}
+	}
+}
+
+void PlayerHitNetY(MapChipData mapChipData)
+{
+	PlayerData player = g_PlayerData;
+	NetData* net = mapChipData.Ndata;
+	const float POS_OFFSET = PLAYER_MAP_COLLISION_OFFSET;
+	const float SIZE_OFFSET = PLAYER_MAP_COLLISION_OFFSET * 2;
+
+	// ターンフラグは前回のものにしないと反転した分ずれる
+	player.isTurn = g_PrevPlayerData.isTurn;
+
+	// 当たり判定のボックス計算
+	float x, y, w, h;
+	CalcBoxCollision(player, x, y, w, h);
+
+	// まだ当たっているなら縦に当たっている
+	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET,
+		net->pos.x, net->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
+	{
+		// Y移動量を0にする
+		g_PlayerData.move.y = 0.0f;
+
+		// 上からあたったか
+		if (player.move.y > 0.0f)
+		{
+			// 上に押し出す
+			g_PlayerData.pos.y -= (y + h) - net->pos.y;
+			g_PlayerData.isAir = false;
+		}
+		// 下からあたったか
+		else if (player.move.y < 0.0f)
+		{
+			// 下に押し出す
+			g_PlayerData.pos.y += (net->pos.y + MAP_CHIP_WIDTH) - y;
+		}
+	}
+}
+
 void CalcBoxCollision(PlayerData player, float& x, float& y, float& w, float& h)
 {
 	x = player.pos.x;

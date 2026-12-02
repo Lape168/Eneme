@@ -117,6 +117,9 @@
     <ClCompile Include="Source\Weapon\Sword.cpp">
       <Filter>Source\Weapon</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Map\Net.cpp">
+      <Filter>Source\Map</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Map\Block.h">
@@ -193,6 +196,9 @@
     </ClInclude>
     <ClInclude Include="Source\Weapon\Sword.h">
       <Filter>Source\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Map\Net.h">
+      <Filter>Source\Map</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

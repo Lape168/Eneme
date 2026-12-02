@@ -45,4 +45,5 @@ struct MapChipData
 	int mapChip;
 	BlockData* data;
 	BreakBlockData* Bdata;
+	NetData* Ndata;
 };

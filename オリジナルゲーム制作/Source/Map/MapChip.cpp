@@ -4,6 +4,7 @@
 #include "MapParameter.h"
 #include "Block.h"
 #include "BreakBlock.h"
+#include "Net.h"
 
 MapChipData g_MapChip[MAP_CHIP_Y_NUM][MAP_CHIP_X_NUM] = { 0 };
 
@@ -43,6 +44,7 @@ void CreateMap()
 			//生成したブロックはMapChipDataで参照しておく
 			g_MapChip[i][j].data = CreateBlock(type, pos);
 			g_MapChip[i][j].Bdata = CreateBreakBlock(type, pos);
+			g_MapChip[i][j].Ndata = CreateNet(type, pos);
 		}
 	}
 }

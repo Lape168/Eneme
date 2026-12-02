@@ -418,6 +418,11 @@ void CheckPlayerHitSword()
 	}
 }
 
+void CheckSwordHitNet()
+{
+
+}
+
 void CheckCollision()
 {
 	// プレイヤーとマップの当たり判定
@@ -436,4 +441,6 @@ void CheckCollision()
 	CheckPlayerBulletHitSwordEnemy();
 	//プレイヤーと剣の当たり判定
 	CheckPlayerHitSword();
+	//剣とネットの当たり判定
+	CheckSwordHitNet();
 }
