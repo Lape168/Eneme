@@ -2,8 +2,8 @@
 #include "DxLib.h"
 #include "../Collision/Collision.h"
 
-#define SWORD_BOX_COLLISION_WIDTH (5)
-#define SWORD_BOX_COLLISION_HEIGHT (40)
+#define SWORD_BOX_COLLISION_WIDTH (10)
+#define SWORD_BOX_COLLISION_HEIGHT (50)
 #define SWORD_BOXCOLLISION_OFFEST_X (28)
 #define SWORD_BOXCOLLISION_OFFEST_Y (0)
 
@@ -26,5 +26,8 @@ void DrawSword();
 void FinSword();
 
 SwordData* GetSword();
+
+//“–‚½‚è”»’è
+void SwordHitNet();
 
 

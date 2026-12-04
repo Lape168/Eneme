@@ -149,6 +149,9 @@ void CheckMapNomalEnemyCollision()
 			case NORMAL_BLOCK:
 				NomalEnemyHitNormalBlockX(mapChipData);
 				break;
+			case NET:
+				NomalEnemyHitNetX(mapChipData);
+				break;
 			}
 		}
 	}
@@ -172,6 +175,9 @@ void CheckMapNomalEnemyCollision()
 			{
 			case NORMAL_BLOCK:
 				NomalEnemyHitNormalBlockY(mapChipData);
+				break;
+			case NET:
+				NomalEnemyHitNetY(mapChipData);
 				break;
 			}
 		}
@@ -211,6 +217,9 @@ void CheckMapSwordEnemyCollision()
 			case NORMAL_BLOCK:
 				SwordEnemyHitNormalBlockX(mapChipData);
 				break;
+			case NET:
+				SwordEnemyHitNetX(mapChipData);
+				break;
 			}
 		}
 	}
@@ -235,8 +244,12 @@ void CheckMapSwordEnemyCollision()
 			case NORMAL_BLOCK:
 				SwordEnemyHitNormalBlockY(mapChipData);
 				break;
+			case NET:
+				SwordEnemyHitNetX(mapChipData);
+				break;
 			}
 		}
 	}
 }
+
 

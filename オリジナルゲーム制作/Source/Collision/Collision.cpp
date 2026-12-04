@@ -8,74 +8,201 @@
 #include "../Bullet/StraightBullet.h"
 #include "../Weapon/Sword.h"
 #include "../Map/Block.h"
+#include "../Map/Net.h"
 #include "../Map//MapManager.h"
 #include <math.h>
 #include <cmath>
 
+SwordData* sword = GetSword();
+
+//bool CheckRotRectAndRect(
+//	float rotX,      // 回転矩形中心X
+//	float rotY,      // 回転矩形中心Y
+//	float rotW,
+//	float rotH,
+//	float angle,     // ラジアン
+//
+//	float rectX,     // 非回転矩形左上X
+//	float rectY,
+//	float rectW,
+//	float rectH)
+//{
+//	// 回転矩形のローカル空間へ変換する行列
+//	float cosA = cosf(-angle);
+//	float sinA = sinf(-angle);
+//
+//	// AABBの4頂点
+//	float px[4] =
+//	{
+//		rectX,
+//		rectX + rectW,
+//		rectX + rectW,
+//		rectX
+//	};
+//
+//	float py[4] =
+//	{
+//		rectY,
+//		rectY,
+//		rectY + rectH,
+//		rectY + rectH
+//	};
+//
+//	// 変換後のAABBを作る
+//	float minX = 999999.0f;
+//	float maxX = -999999.0f;
+//	float minY = 999999.0f;
+//	float maxY = -999999.0f;
+//
+//	for (int i = 0; i < 4; i++)
+//	{
+//		float dx = px[i] - rotX;
+//		float dy = py[i] - rotY;
+//
+//		float lx = dx * cosA - dy * sinA;
+//		float ly = dx * sinA + dy * cosA;
+//
+//		if (lx < minX) minX = lx;
+//		if (lx > maxX) maxX = lx;
+//		if (ly < minY) minY = ly;
+//		if (ly > maxY) maxY = ly;
+//	}
+//
+//	// 回転矩形はローカル空間では普通の矩形
+//	float leftA = -rotW * 0.5f;
+//	float rightA = rotW * 0.5f;
+//	float topA = -rotH * 0.5f;
+//	float bottomA = rotH * 0.5f;
+//
+//	return
+//		leftA < maxX &&
+//		rightA > minX &&
+//		topA < maxY &&
+//		bottomA > minY;
+struct Vec2
+{
+	float x;
+	float y;
+};
+
+static float Dot(const Vec2& a, const Vec2& b)
+{
+	return a.x * b.x + a.y * b.y;
+}
+
+static void ProjectPolygon(
+	const Vec2* points,
+	int count,
+	const Vec2& axis,
+	float& min,
+	float& max)
+{
+	min = max = Dot(points[0], axis);
+
+	for (int i = 1; i < count; i++)
+	{
+		float p = Dot(points[i], axis);
+
+		if (p < min) min = p;
+		if (p > max) max = p;
+	}
+}
+
+static bool OverlapOnAxis(
+	const Vec2* polyA,
+	const Vec2* polyB,
+	const Vec2& axis)
+{
+	float minA, maxA;
+	float minB, maxB;
+
+	ProjectPolygon(polyA, 4, axis, minA, maxA);
+	ProjectPolygon(polyB, 4, axis, minB, maxB);
+
+	return !(maxA < minB || maxB < minA);
+}
+
 bool CheckRotRectAndRect(
-	float rotX,      // 回転矩形中心X
-	float rotY,      // 回転矩形中心Y
+	float rotX,
+	float rotY,
 	float rotW,
 	float rotH,
-	float angle,     // ラジアン
-
-	float rectX,     // 非回転矩形左上X
+	float angle,
+	float rectX,
 	float rectY,
 	float rectW,
 	float rectH)
 {
-	// 回転矩形のローカル空間へ変換する行列
-	float cosA = cosf(-angle);
-	float sinA = sinf(-angle);
+	Vec2 obb[4];
 
-	// AABBの4頂点
-	float px[4] =
+	float hw = rotW * 0.5f;
+	float hh = rotH * 0.5f;
+
+	float c = cosf(angle);
+	float s = sinf(angle);
+
+	// 回転矩形
+	obb[0] = { rotX + (-hw * c - -hh * s),
+			   rotY + (-hw * s + -hh * c) };
+
+	obb[1] = { rotX + (hw * c - -hh * s),
+			   rotY + (hw * s + -hh * c) };
+
+	obb[2] = { rotX + (hw * c - hh * s),
+			   rotY + (hw * s + hh * c) };
+
+	obb[3] = { rotX + (-hw * c - hh * s),
+			   rotY + (-hw * s + hh * c) };
+
+	// AABB
+	Vec2 aabb[4] =
 	{
-		rectX,
-		rectX + rectW,
-		rectX + rectW,
-		rectX
+		{rectX, rectY},
+		{rectX + rectW, rectY},
+		{rectX + rectW, rectY + rectH},
+		{rectX, rectY + rectH}
 	};
 
-	float py[4] =
+	// 分離軸
+	Vec2 axes[4];
+
+	axes[0] =
 	{
-		rectY,
-		rectY,
-		rectY + rectH,
-		rectY + rectH
+		obb[1].x - obb[0].x,
+		obb[1].y - obb[0].y
 	};
 
-	// 変換後のAABBを作る
-	float minX = 999999.0f;
-	float maxX = -999999.0f;
-	float minY = 999999.0f;
-	float maxY = -999999.0f;
+	axes[1] =
+	{
+		obb[3].x - obb[0].x,
+		obb[3].y - obb[0].y
+	};
 
+	axes[2] = { 1.0f, 0.0f };
+	axes[3] = { 0.0f, 1.0f };
+
+	// 正規化
 	for (int i = 0; i < 4; i++)
 	{
-		float dx = px[i] - rotX;
-		float dy = py[i] - rotY;
+		float len =
+			sqrtf(
+				axes[i].x * axes[i].x +
+				axes[i].y * axes[i].y);
 
-		float lx = dx * cosA - dy * sinA;
-		float ly = dx * sinA + dy * cosA;
-
-		if (lx < minX) minX = lx;
-		if (lx > maxX) maxX = lx;
-		if (ly < minY) minY = ly;
-		if (ly > maxY) maxY = ly;
+		axes[i].x /= len;
+		axes[i].y /= len;
 	}
 
-	// 回転矩形はローカル空間では普通の矩形
-	float leftA = -rotW * 0.5f;
-	float rightA = rotW * 0.5f;
-	float topA = -rotH * 0.5f;
-	float bottomA = rotH * 0.5f;
+	// SAT
+	for (int i = 0; i < 4; i++)
+	{
+		if (!OverlapOnAxis(obb, aabb, axes[i]))
+		{
+			return false;
+		}
+	}
 
-	return
-		leftA < maxX &&
-		rightA > minX &&
-		topA < maxY &&
-		bottomA > minY;
+	return true;
 }
 
 // 矩形と点の当たり判定
@@ -400,8 +527,8 @@ void CheckPlayerHitSword()
 	float swordbottom = sword->pos.y + sword->boxCollision.width;
 
 	if (CheckRotRectAndRect(
-		sword->pos.x + SWORD_BOXCOLLISION_OFFEST_X + sword->boxCollision.width / 2,
-		sword->pos.y + SWORD_BOXCOLLISION_OFFEST_Y + sword->boxCollision.height / 2,
+		sword->pos.x + SWORD_BOXCOLLISION_OFFEST_X + sword->boxCollision.width / 2 - 2,
+		sword->pos.y + SWORD_BOXCOLLISION_OFFEST_Y + sword->boxCollision.height / 2 - 30,
 		sword->boxCollision.width,
 		sword->boxCollision.height,
 		sword->rad,
@@ -420,6 +547,37 @@ void CheckPlayerHitSword()
 
 void CheckSwordHitNet()
 {
+	NetData* net = GetNets();
+	SwordData* sword = GetSword();
+	SwordEnemyData* swordenemy = GetSwordEnemy();
+
+	float netleft = net->pos.x;
+	float netright = net->pos.x + MAP_CHIP_HEIGHT;
+	float nettop = net->pos.y;
+	float netbottom = net->pos.y + MAP_CHIP_WIDTH;
+
+	float swordleft = sword->pos.x;
+	float swordright = sword->pos.x + sword->boxCollision.height;
+	float swordtop = sword->pos.y;
+	float swordbottom = sword->pos.y + sword->boxCollision.width;
+
+	if (CheckRotRectAndRect(
+		sword->pos.x + SWORD_BOXCOLLISION_OFFEST_X + sword->boxCollision.width / 2,
+		sword->pos.y + SWORD_BOXCOLLISION_OFFEST_Y + sword->boxCollision.height / 2,
+		sword->boxCollision.width,
+		sword->boxCollision.height,
+		sword->rad,
+		net->pos.x,
+		net->pos.y,
+		MAP_CHIP_WIDTH,
+		MAP_CHIP_HEIGHT)
+		)
+	{
+		if (!swordenemy->frozen)
+		{
+			SwordHitNet();
+		}
+	}
 
 }
 

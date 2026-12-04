@@ -1,6 +1,8 @@
 #include "Sword.h"
 #include "DxLib.h"
 #include "../Enemy/SwordEnemy.h"
+#include "../Map/Net.h"
+#include <math.h>
 
 SwordData g_SwordData = { 0 };
 
@@ -28,8 +30,8 @@ void StepSword()
 {
 	SwordEnemyData* sword = GetSwordEnemy();
 
-	g_SwordData.pos.x = sword->pos.x + 2;
-	g_SwordData.pos.y = sword->pos.y + 15;
+	g_SwordData.pos.x = sword->pos.x + 2 + cosf(g_SwordData.rad) * 30.0f;
+	g_SwordData.pos.y = sword->pos.y + 15 + sinf(g_SwordData.rad) * 30.0f;
 }
 
 void UpdateSword()
@@ -42,7 +44,7 @@ void UpdateSword()
 
 	if (!sword->frozen)
 	{
-		g_SwordData.rad += 0.07;
+		g_SwordData.rad += 0.2;
 	}
 }
 
@@ -59,4 +61,11 @@ void FinSword()
 SwordData* GetSword()
 {
 	return &g_SwordData;
+}
+
+void SwordHitNet()
+{
+	NetData* net = GetNets();
+
+	!net->active;
 }

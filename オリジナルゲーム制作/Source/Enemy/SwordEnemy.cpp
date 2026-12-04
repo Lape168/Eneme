@@ -305,6 +305,79 @@ void SwordEnemyHitNormalBlockY(MapChipData mapChipData)
 	}
 }
 
+void SwordEnemyHitNetX(MapChipData mapChipData)
+{
+	SwordEnemyData swordenemy = g_SwordEnemyData;
+	NetData* net = mapChipData.Ndata;
+	const float POS_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET;
+	const float SIZE_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET * 2;
+
+	// ターンフラグは前回のものにしないと反転した分ずれる
+	swordenemy.isTurn = g_PrevSwordEnemyData.isTurn;
+
+	// Y移動を戻し、横に当たっているかチェック
+	swordenemy.pos.x = g_SwordEnemyData.pos.x;
+	swordenemy.pos.y = g_PrevSwordEnemyData.pos.y;
+
+	// 当たり判定のボックス計算
+	float x, y, w, h;
+	CalcBoxCollisionB(swordenemy, x, y, w, h);
+
+	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET,
+		net->pos.x, net->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
+	{
+		// 左からあたったか
+		if (swordenemy.move.x > 0.0f)
+		{
+			// 左に押し出す
+			g_SwordEnemyData.pos.x -= (x + w) - net->pos.x;
+		}
+		// 右からあたったか
+		else if (swordenemy.move.x < 0.0f)
+		{
+			// 右に押し出す
+			g_SwordEnemyData.pos.x += (net->pos.x + MAP_CHIP_WIDTH) - x;
+		}
+	}
+}
+
+void SwordEnemyHitNetY(MapChipData mapChipData)
+{
+	SwordEnemyData swordenemy = g_SwordEnemyData;
+	NetData* net = mapChipData.Ndata;
+	const float POS_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET;
+	const float SIZE_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET * 2;
+
+	// ターンフラグは前回のものにしないと反転した分ずれる
+	swordenemy.isTurn = g_PrevSwordEnemyData.isTurn;
+
+	// 当たり判定のボックス計算
+	float x, y, w, h;
+	CalcBoxCollisionB(swordenemy, x, y, w, h);
+
+	// まだ当たっているなら縦に当たっている
+	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET,
+		net->pos.x, net->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
+	{
+		// Y移動量を0にする
+		g_SwordEnemyData.move.y = 0.0f;
+
+		// 上からあたったか
+		if (swordenemy.move.y > 0.0f)
+		{
+			// 上に押し出す
+			g_SwordEnemyData.pos.y -= (y + h) - net->pos.y;
+			g_SwordEnemyData.isAir = false;
+		}
+		// 下からあたったか
+		else if (swordenemy.move.y < 0.0f)
+		{
+			// 下に押し出す
+			g_SwordEnemyData.pos.y += (net->pos.y + MAP_CHIP_WIDTH) - y;
+		}
+	}
+}
+
 void CalcBoxCollisionB(SwordEnemyData swordenemy, float& x, float& y, float& w, float& h)
 {
 	//矩形

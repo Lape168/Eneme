@@ -26,4 +26,7 @@ SwordEnemyData* GetSwordEnemy();
 void SwordEnemyHitNormalBlockX(MapChipData mapChipData);
 void SwordEnemyHitNormalBlockY(MapChipData mapChipData);
 
+void SwordEnemyHitNetX(MapChipData mapChipData);
+void SwordEnemyHitNetY(MapChipData mapChipData);
+
 void BulletHitSwordEnemy();

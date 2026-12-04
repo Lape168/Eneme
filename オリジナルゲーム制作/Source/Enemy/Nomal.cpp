@@ -299,6 +299,80 @@ void NomalEnemyHitNormalBlockY(MapChipData mapChipData)
 	}
 }
 
+void NomalEnemyHitNetX(MapChipData mapChipData)
+{
+	NomalEnemyData nomalenemy = g_NomalEnemyData;
+	NetData* net = mapChipData.Ndata;
+
+	const float POS_OFFSET = NOMAL_ENEMY_MAP_COLLISION_OFFSET;
+	const float SIZE_OFFSET = NOMAL_ENEMY_MAP_COLLISION_OFFSET * 2;
+
+	// ターンフラグは前回のものにしないと反転した分ずれる
+	nomalenemy.isTurn = g_PrevNomalEnemyData.isTurn;
+
+	// Y移動を戻し、横に当たっているかチェック
+	nomalenemy.pos.x = g_NomalEnemyData.pos.x;
+	nomalenemy.pos.y = g_PrevNomalEnemyData.pos.y;
+
+	// 当たり判定のボックス計算
+	float x, y, w, h;
+	CalcBoxCollision(nomalenemy, x, y, w, h);
+
+	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET,
+		net->pos.x, net->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
+	{
+		// 左からあたったか
+		if (nomalenemy.move.x > 0.0f)
+		{
+			// 左に押し出す
+			g_NomalEnemyData.pos.x -= (x + w) - net->pos.x;
+		}
+		// 右からあたったか
+		else if (nomalenemy.move.x < 0.0f)
+		{
+			// 右に押し出す
+			g_NomalEnemyData.pos.x += (net->pos.x + MAP_CHIP_WIDTH) - x;
+		}
+	}
+}
+
+void NomalEnemyHitNetY(MapChipData mapChipData)
+{
+	NomalEnemyData nomalenemy = g_NomalEnemyData;
+	NetData* net = mapChipData.Ndata;
+
+	const float POS_OFFSET = NOMAL_ENEMY_MAP_COLLISION_OFFSET;
+	const float SIZE_OFFSET = NOMAL_ENEMY_MAP_COLLISION_OFFSET * 2;
+
+	// ターンフラグは前回のものにしないと反転した分ずれる
+	nomalenemy.isTurn = g_PrevNomalEnemyData.isTurn;
+
+	// 当たり判定のボックス計算
+	float x, y, w, h;
+	CalcBoxCollision(nomalenemy, x, y, w, h);
+
+	// まだ当たっているなら縦に当たっている
+	if (CheckSquareSquare(x + POS_OFFSET, y + POS_OFFSET, w - SIZE_OFFSET, h - SIZE_OFFSET,
+		net->pos.x, net->pos.y, MAP_CHIP_WIDTH, MAP_CHIP_HEIGHT))
+	{
+		// Y移動量を0にする
+		g_NomalEnemyData.move.y = 0.0f;
+
+		// 上からあたったか
+		if (nomalenemy.move.y > 0.0f)
+		{
+			// 上に押し出す
+			g_NomalEnemyData.pos.y -= (y + h) - net->pos.y;
+			g_NomalEnemyData.isAir = false;
+		}
+		// 下からあたったか
+		else if (nomalenemy.move.y < 0.0f)
+		{
+			// 下に押し出す
+			g_NomalEnemyData.pos.y += (net->pos.y + MAP_CHIP_WIDTH) - y;
+		}
+	}
+}
 
 void CalcBoxCollision(NomalEnemyData nomalenemy, float& x, float& y, float& w, float& h)
 {

@@ -26,4 +26,8 @@ NomalEnemyData* GetNomalEnemy();
 void NomalEnemyHitNormalBlockX(MapChipData mapChipData);
 void NomalEnemyHitNormalBlockY(MapChipData mapChipData);
 
+void NomalEnemyHitNetX(MapChipData mapChipData);
+void NomalEnemyHitNetY(MapChipData mapChipData);
+
+
 void BulletHitNomalEnemy();
