@@ -510,6 +510,59 @@ void CheckPlayerBulletHitSwordEnemy()
 	}
 }
 
+void CheckNomalEnemyHitSwordEnemy()
+{
+	SwordEnemyData* swordenemy = GetSwordEnemy();
+	NomalEnemyData* nomalenemy = GetNomalEnemy();
+
+	//float nomalenemyleft = nomalenemy->pos.x;
+	//float nomalenemyright = nomalenemy->pos.x + nomalenemy->boxCollision.height;
+	//float nomalenemytop = nomalenemy->pos.y;
+	//float nomalenemybottom = nomalenemy->pos.y + nomalenemy->boxCollision.width;
+
+	//float swordenemyleft = swordenemy->pos.x;
+	//float swordenemyright = swordenemy->pos.x + swordenemy->boxCollision.height;
+	//float swordenemytop = swordenemy->pos.y;
+	//float swordenemybottom = swordenemy->pos.y + swordenemy->boxCollision.width;
+
+
+	if (CheckSquareSquare(nomalenemy->pos.x, nomalenemy->pos.y - nomalenemy->move.y, NOMAL_ENEMY_BOX_COLLISION_WIDTH, NOMAL_ENEMY_BOX_COLLISION_HEIGHT,
+		swordenemy->pos.x, swordenemy->pos.y, SWORD_ENEMY_BOX_COLLISION_WIDTH, SWORD_ENEMY_BOX_COLLISION_HEIGHT))
+	{
+		// 左からあたったか
+		if (nomalenemy->move.x > 0.0f)
+		{
+			// 左に押し出す
+			nomalenemy->pos.x -= (nomalenemy->pos.x + NOMAL_ENEMY_BOX_COLLISION_WIDTH) - swordenemy->pos.x;
+		}
+		// 右からあたったか
+		else if (nomalenemy->move.x < 0.0f)
+		{
+			// 右に押し出す
+			nomalenemy->pos.x += (swordenemy->pos.x + SWORD_ENEMY_BOX_COLLISION_WIDTH) - nomalenemy->pos.x;
+		}
+	}
+
+	if (CheckSquareSquare(nomalenemy->pos.x, nomalenemy->pos.y, NOMAL_ENEMY_BOX_COLLISION_WIDTH, NOMAL_ENEMY_BOX_COLLISION_HEIGHT,
+		swordenemy->pos.x, swordenemy->pos.y, SWORD_ENEMY_BOX_COLLISION_WIDTH, SWORD_ENEMY_BOX_COLLISION_HEIGHT))
+	{
+		// 上からあたったか
+		if (nomalenemy->move.y > 0.0f)
+		{
+			// 上に押し出す
+			nomalenemy->pos.y -= (nomalenemy->pos.y + NOMAL_ENEMY_BOX_COLLISION_HEIGHT) - swordenemy->pos.y;
+			nomalenemy->isAir = false;
+		}
+		// 下からあたったか
+		else if (nomalenemy->move.y < 0.0f)
+		{
+			// 下に押し出す
+			nomalenemy->pos.y += (swordenemy->pos.y + SWORD_ENEMY_BOX_COLLISION_HEIGHT) - nomalenemy->pos.y;
+		}
+	}
+
+}
+
 void CheckPlayerHitSword()
 {
 	PlayerData* player = GetPlayer();
@@ -593,6 +646,8 @@ void CheckCollision()
 //	CheckPlayerHitNomalEnemy();
 	//ソード敵とプレイヤーの当たり判定
 //	CheckPlayerHitSwordEnemy();
+	//通常敵とソード敵の当たり判定 
+	CheckNomalEnemyHitSwordEnemy();
 	//プレイヤーの撃った弾と通常敵の当たり判定
 	CheckPlayerBulletHitNomalEnemy();
 	//プレイヤーの撃った弾とソード敵の当たり判定

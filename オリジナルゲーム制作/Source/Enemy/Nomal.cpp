@@ -6,8 +6,8 @@
 
 //ƒm[ƒ}ƒ‹“GŠÖ˜A
 #define NOMAL_ENEMY_MOVE_SPEED (5.5f)
-#define NOMAL_ENEMY_DEFAULT_POS_X		(800.0f)
-#define NOMAL_ENEMY_DEFAULT_POS_Y		(100.0f)
+#define NOMAL_ENEMY_DEFAULT_POS_X		(600.0f)
+#define NOMAL_ENEMY_DEFAULT_POS_Y		(700.0f)
 #define NOMAL_ENEMY_MAP_COLLISION_OFFSET (0.10f)
 #define NOMAL_ENEMY_FROZEN_TIME (600)
 
@@ -59,6 +59,11 @@ void StepNomalEnemy()
 		g_NomalEnemyData.move.y += NOMAL_ENEMY_GRAVITY;
 	}
 	else
+	{
+		g_NomalEnemyData.move.y = 0.0f;
+	}
+
+	if (g_NomalEnemyData.move.y > 20.0f)
 	{
 		g_NomalEnemyData.move.y = 0.0f;
 	}
