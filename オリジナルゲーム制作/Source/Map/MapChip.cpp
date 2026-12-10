@@ -5,6 +5,8 @@
 #include "Block.h"
 #include "BreakBlock.h"
 #include "Net.h"
+#include "Goal.h"
+#include "Key.h"
 
 MapChipData g_MapChip[MAP_CHIP_Y_NUM][MAP_CHIP_X_NUM] = { 0 };
 
@@ -45,6 +47,8 @@ void CreateMap()
 			g_MapChip[i][j].data = CreateBlock(type, pos);
 			g_MapChip[i][j].Bdata = CreateBreakBlock(type, pos);
 			g_MapChip[i][j].Ndata = CreateNet(type, pos);
+			g_MapChip[i][j].Gdata = CreateGoal(type, pos);
+			g_MapChip[i][j].Kdata = CreateKey(type, pos);
 		}
 	}
 }

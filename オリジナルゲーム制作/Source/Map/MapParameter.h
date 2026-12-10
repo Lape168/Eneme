@@ -13,6 +13,8 @@ enum MapChipType
 	NORMAL_BLOCK,
 	NET,
 	BREAK_BLOCK,
+	KEY,
+	GOAL,
 	BLOCK_TYPE_MAX,
 };
 
@@ -40,10 +42,28 @@ struct NetData
 	VECTOR pos;
 };
 
+struct GoalData
+{
+	bool active;
+	int handle;
+	MapChipType type;
+	VECTOR pos;
+};
+
+struct KeyData
+{
+	bool active;
+	int handle;
+	MapChipType type;
+	VECTOR pos;
+};
+
 struct MapChipData
 {
 	int mapChip;
 	BlockData* data;
 	BreakBlockData* Bdata;
 	NetData* Ndata;
+	GoalData* Gdata;
+	KeyData* Kdata;
 };

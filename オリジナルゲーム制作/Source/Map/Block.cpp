@@ -19,7 +19,6 @@ void InitBlock()
 void LoadBlock()
 {
 	g_BlockHandle[NORMAL_BLOCK] = LoadGraph("Data/Map/Normal_Block.png");
-	g_BlockHandle[NET] = LoadGraph("Data/Map/Net.png");
 }
 
 void StartBlock()

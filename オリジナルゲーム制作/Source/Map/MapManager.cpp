@@ -4,6 +4,8 @@
 #include "Block.h"
 #include "BreakBlock.h"
 #include "Net.h"
+#include "Goal.h"
+#include "Key.h"
 #include "../Player/Player.h"
 #include "../Enemy/EnemyManager.h"
 #include "../Enemy/Nomal.h"
@@ -18,9 +20,18 @@ void InitMap()
 
 void LoadMap()
 {
+	//ブロックなどロード
 	LoadMapChipData();
+
 	LoadBlock();
+
 	LoadBreakBlock();
+
+	LoadNet();
+
+	LoadGoal();
+
+	LoadKey();
 }
 
 void StartMap()
@@ -30,10 +41,16 @@ void StartMap()
 
 void DrawMap()
 {
-	// ブロック描画
+	// ブロックなど描画
 	DrawBlock();
 
 	DrawBreakBlock();
+
+	DrawNet();
+
+	DrawGoal();
+
+	DrawKey();
 }
 
 void FinMap()

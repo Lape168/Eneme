@@ -120,6 +120,12 @@
     <ClCompile Include="Source\Map\Net.cpp">
       <Filter>Source\Map</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Map\Key.cpp">
+      <Filter>Source\Map</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Map\Goal.cpp">
+      <Filter>Source\Map</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Map\Block.h">
@@ -198,6 +204,12 @@
       <Filter>Source\Weapon</Filter>
     </ClInclude>
     <ClInclude Include="Source\Map\Net.h">
+      <Filter>Source\Map</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Map\Key.h">
+      <Filter>Source\Map</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Map\Goal.h">
       <Filter>Source\Map</Filter>
     </ClInclude>
   </ItemGroup>
