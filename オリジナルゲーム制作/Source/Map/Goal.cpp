@@ -1,5 +1,6 @@
 #include "Goal.h"
 #include "../Camera/Camera.h"
+#include "../Player/Player.h"
 
 GoalData g_Goal[BLOCK_MAX] = { 0 };
 int g_GoalHandle[BLOCK_TYPE_MAX] = { 0 };
@@ -72,4 +73,33 @@ GoalData* CreateGoal(MapChipType type, VECTOR pos)
 GoalData* GetGoalBlocks()
 {
 	return g_Goal;
+}
+
+void CheckGoalHitPlayer()
+{
+	GoalData* goal = g_Goal;
+	PlayerData* player = GetPlayer();
+
+	for (int i = 0; i < BLOCK_MAX; i++, goal++)
+	{
+		if (player->hasKey >= 1)
+		{
+			if (goal->active)
+			{
+				if (CheckSquareSquare(
+					goal->pos.x,
+					goal->pos.y,
+					MAP_CHIP_WIDTH,
+					MAP_CHIP_HEIGHT,
+					player->pos.x,
+					player->pos.y,
+					player->boxCollision.width,
+					player->boxCollision.height)
+					)
+				{
+					goal->active = false;
+				}
+			}
+		}
+	}
 }

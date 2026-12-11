@@ -8,10 +8,13 @@
 #include "../Bullet/StraightBullet.h"
 #include "../Weapon/Sword.h"
 #include "../Map/Block.h"
+#include "../Map/Key.h"
 #include "../Map/Net.h"
+#include "../Map/Goal.h"
 #include "../Map//MapManager.h"
 #include <math.h>
 #include <cmath>
+
 
 SwordData* sword = GetSword();
 
@@ -653,7 +656,11 @@ void CheckCollision()
 	//プレイヤーの撃った弾とソード敵の当たり判定
 	CheckPlayerBulletHitSwordEnemy();
 	//プレイヤーと剣の当たり判定
-	CheckPlayerHitSword();
+//	CheckPlayerHitSword();
 	//剣とネットの当たり判定
 	CheckSwordHitNet();
+	//鍵とプレイ当たり判定
+	CheckKeyHitPlayer();
+	//プレイヤーとゴールの当たり判定
+	CheckGoalHitPlayer();
 }

@@ -19,6 +19,8 @@ struct PlayerData
 	bool isAir;									// 空中にいるか
 	bool isAtk;									// 銃を撃ったか
 	bool isFire;
+	int hasKey;									//鍵を何個持っているか
+
 	int bulletInterval;							// 銃のインターバル
 	int height;									// 縦幅
 	int width;									// 横幅

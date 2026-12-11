@@ -1,5 +1,7 @@
 #include "Key.h"
 #include "../Camera/Camera.h"
+#include "../Player/Player.h"
+#include "../Collision/Collision.h"
 
 KeyData g_Key[BLOCK_MAX] = { 0 };
 int g_KeyHandle[BLOCK_TYPE_MAX] = { 0 };
@@ -73,4 +75,31 @@ KeyData* CreateKey(MapChipType type, VECTOR pos)
 KeyData* GetKey()
 {
 	return g_Key;
+}
+
+void CheckKeyHitPlayer()
+{
+	KeyData* key = g_Key;
+	PlayerData* player = GetPlayer();
+
+	for (int i = 0; i < BLOCK_MAX; i++, key++)
+	{
+		if (key->active)
+		{
+			if (CheckSquareSquare(
+				key->pos.x,
+				key->pos.y,
+				MAP_CHIP_WIDTH,
+				MAP_CHIP_HEIGHT,
+				player->pos.x,
+				player->pos.y,
+				player->boxCollision.width,
+				player->boxCollision.height)
+				)
+			{
+				key->active = false;
+				player->hasKey++;
+			}
+		}
+	}
 }

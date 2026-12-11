@@ -44,11 +44,23 @@ void CreateMap()
 			VECTOR pos = VGet(j * MAP_CHIP_WIDTH, i * MAP_CHIP_HEIGHT, 0.0f);
 
 			//生成したブロックはMapChipDataで参照しておく
-			g_MapChip[i][j].data = CreateBlock(type, pos);
-			g_MapChip[i][j].Bdata = CreateBreakBlock(type, pos);
-			g_MapChip[i][j].Ndata = CreateNet(type, pos);
-			g_MapChip[i][j].Gdata = CreateGoal(type, pos);
-			g_MapChip[i][j].Kdata = CreateKey(type, pos);
+			switch (type)
+			{
+			case NORMAL_BLOCK:
+				g_MapChip[i][j].data = CreateBlock(type, pos);
+				break;
+			case BREAK_BLOCK:
+				g_MapChip[i][j].Bdata = CreateBreakBlock(type, pos);
+				break;
+			case NET:
+				g_MapChip[i][j].Ndata = CreateNet(type, pos);
+				break;
+			case GOAL:
+				g_MapChip[i][j].Gdata = CreateGoal(type, pos);
+				break;
+			case KEY:
+				g_MapChip[i][j].Kdata = CreateKey(type, pos);
+			}
 		}
 	}
 }

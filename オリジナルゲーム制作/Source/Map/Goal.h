@@ -10,3 +10,5 @@ void FinGoal();
 
 GoalData* CreateGoal(MapChipType type, VECTOR pos);
 GoalData* GetGoalBlocks();
+
+void CheckGoalHitPlayer();

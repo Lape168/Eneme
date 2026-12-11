@@ -178,6 +178,11 @@ void DrawPlayer()
 	// éÄÇÒÇ≈Ç¢ÇΩÇÁèàóùÇµÇ»Ç¢
 	if (!g_PlayerData.active) return;
 
+	float imageWidth = 60;
+	float imageHeight = 66;
+	float drawPlayerX = g_PlayerData.pos.x + (g_PlayerData.boxCollision.width / 2.0f) - (imageWidth / 2.0f);
+	float drawPlayerY = g_PlayerData.pos.y + g_PlayerData.boxCollision.height - imageHeight;
+
 	//ç∂å¸Ç´Ç©
 	if (g_PlayerData.isTurn == true)
 	{
@@ -187,22 +192,22 @@ void DrawPlayer()
 			{
 				if (g_PlayerData.isAtk == true) //çUåÇÇµÇΩèuä‘
 				{
-					DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.shotL, TRUE); //çUåÇï\é¶
+					DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.shotL, TRUE); //çUåÇï\é¶
 				}
 				else
 				{
-					DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.jump_upL, TRUE); //è„è∏ï\é¶
+					DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.jump_upL, TRUE); //è„è∏ï\é¶
 				}
 			}
 			else //â∫ç~íÜ
 			{
 				if (g_PlayerData.isAtk == true) //çUåÇÇµÇΩèuä‘
 				{
-					DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.shotL, TRUE); //çUåÇï\é¶
+					DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.shotL, TRUE); //çUåÇï\é¶
 				}
 				else
 				{
-					DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.jump_fallL, TRUE); //â∫ç~ï\é¶
+					DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.jump_fallL, TRUE); //â∫ç~ï\é¶
 				}
 			}
 		}
@@ -210,11 +215,11 @@ void DrawPlayer()
 		{
 			if (g_PlayerData.isAtk == true) //çUåÇÇµÇΩèuä‘
 			{
-				DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.shotL, TRUE); //çUåÇï\é¶
+				DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.shotL, TRUE); //çUåÇï\é¶
 			}
 			else
 			{
-				DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.walkL, TRUE); //ï‡Ç´ï\é¶
+				DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.walkL, TRUE); //ï‡Ç´ï\é¶
 			}
 		}
 	}
@@ -226,22 +231,22 @@ void DrawPlayer()
 			{
 				if (g_PlayerData.isAtk == true) //çUåÇÇµÇΩèuä‘
 				{
-					DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.shotR, TRUE); //çUåÇï\é¶
+					DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.shotR, TRUE); //çUåÇï\é¶
 				}
 				else
 				{
-					DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.jump_upR, TRUE); //è„è∏ï\é¶
+					DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.jump_upR, TRUE); //è„è∏ï\é¶
 				}
 			}
 			else //â∫ç~íÜ
 			{
 				if (g_PlayerData.isAtk == true) //çUåÇÇµÇΩèuä‘
 				{
-					DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.shotR, TRUE); //çUåÇï\é¶
+					DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.shotR, TRUE); //çUåÇï\é¶
 				}
 				else
 				{
-					DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.jump_fallR, TRUE); //â∫ç~ï\é¶
+					DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.jump_fallR, TRUE); //â∫ç~ï\é¶
 				}
 			}
 		}
@@ -249,11 +254,11 @@ void DrawPlayer()
 		{
 			if (g_PlayerData.isAtk == true) //çUåÇÇµÇΩèuä‘
 			{
-				DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.shotR, TRUE); //çUåÇï\é¶
+				DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.shotR, TRUE); //çUåÇï\é¶
 			}
 			else
 			{
-				DrawGraph(g_PlayerData.pos.x, g_PlayerData.pos.y - 15, g_MotionData.walkR, TRUE); //ï‡Ç´ï\é¶
+				DrawGraph(drawPlayerX, drawPlayerY, g_MotionData.walkR, TRUE); //ï‡Ç´ï\é¶
 			}
 		}
 	}

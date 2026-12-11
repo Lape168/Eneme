@@ -10,3 +10,5 @@ void FinKey();
 
 KeyData* CreateKey(MapChipType type, VECTOR pos);
 KeyData* GetKey();
+
+void CheckKeyHitPlayer();
