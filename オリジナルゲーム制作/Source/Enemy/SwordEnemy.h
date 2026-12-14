@@ -20,7 +20,7 @@ void UpdateSwordEnemy();
 void DrawSwordEnemy();
 void FinSwordEnemy();
 
-SwordEnemyData* GetSwordEnemy();
+EnemyData* GetSwordEnemy();
 
 // “–‚½‚è”»’è
 void SwordEnemyHitNormalBlockX(MapChipData mapChipData);

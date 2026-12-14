@@ -17,10 +17,10 @@
 // 重力
 #define NOMAL_ENEMY_GRAVITY (0.5f)
 
-void CalcBoxCollision(NomalEnemyData nomalenemy, float& x, float& y, float& w, float& h);
+void CalcBoxCollision(EnemyData nomalenemy, float& x, float& y, float& w, float& h);
 
-NomalEnemyData g_NomalEnemyData = { 0 };
-NomalEnemyData g_PrevNomalEnemyData = { 0 };
+EnemyData g_NomalEnemyData = { 0 };
+EnemyData g_PrevNomalEnemyData = { 0 };
 
 EnemyMotion g_EnemyMotion = { 0 };
 
@@ -195,16 +195,21 @@ void DrawNomalEnemy()
 {
 	PlayerData* player = GetPlayer();
 
+	float imageWidth = 60;
+	float imageHeight = 65;
+	float drawEnemyX = g_NomalEnemyData.pos.x + (g_NomalEnemyData.boxCollision.width / 2.0f) - (imageWidth / 2.0f);
+	float drawEnemyY = g_NomalEnemyData.pos.y + g_NomalEnemyData.boxCollision.height - imageHeight;
+
 	//プレイヤーより右にいると左を向く
 	if (g_NomalEnemyData.isTurn)
 	{
 		if (g_NomalEnemyData.frozen) //凍っている
 		{
-			DrawGraph(g_NomalEnemyData.pos.x, g_NomalEnemyData.pos.y - 25, g_EnemyMotion.frozenL, TRUE);
+			DrawGraph(drawEnemyX, drawEnemyY, g_EnemyMotion.frozenL, TRUE);
 		}
 		else //凍っていない
 		{
-			DrawGraph(g_NomalEnemyData.pos.x, g_NomalEnemyData.pos.y - 20, g_EnemyMotion.walkL, TRUE);
+			DrawGraph(drawEnemyX, drawEnemyY, g_EnemyMotion.walkL, TRUE);
 		}
 	}
 	//プレイヤーより左にいると右を向く
@@ -212,11 +217,11 @@ void DrawNomalEnemy()
 	{
 		if (g_NomalEnemyData.frozen) //凍っている
 		{
-			DrawGraph(g_NomalEnemyData.pos.x, g_NomalEnemyData.pos.y - 25, g_EnemyMotion.frozenR, TRUE);
+			DrawGraph(drawEnemyX, drawEnemyY, g_EnemyMotion.frozenR, TRUE);
 		}
 		else //凍っていない
 		{
-			DrawGraph(g_NomalEnemyData.pos.x, g_NomalEnemyData.pos.y - 20, g_EnemyMotion.walkR, TRUE);
+			DrawGraph(drawEnemyX, drawEnemyY, g_EnemyMotion.walkR, TRUE);
 		}
 	}
 }
@@ -226,14 +231,14 @@ void FinNomalEnemy()
 
 }
 
-NomalEnemyData* GetNomalEnemy()
+EnemyData* GetNomalEnemy()
 {
 	return &g_NomalEnemyData;
 }
 
 void NomalEnemyHitNormalBlockX(MapChipData mapChipData)
 {
-	NomalEnemyData nomalenemy = g_NomalEnemyData;
+	EnemyData nomalenemy = g_NomalEnemyData;
 	BlockData* block = mapChipData.data;
 	const float POS_OFFSET = NOMAL_ENEMY_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = NOMAL_ENEMY_MAP_COLLISION_OFFSET * 2;
@@ -269,7 +274,7 @@ void NomalEnemyHitNormalBlockX(MapChipData mapChipData)
 
 void NomalEnemyHitNormalBlockY(MapChipData mapChipData)
 {
-	NomalEnemyData nomalenemy = g_NomalEnemyData;
+	EnemyData nomalenemy = g_NomalEnemyData;
 	BlockData* block = mapChipData.data;
 	const float POS_OFFSET = NOMAL_ENEMY_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = NOMAL_ENEMY_MAP_COLLISION_OFFSET * 2;
@@ -306,7 +311,7 @@ void NomalEnemyHitNormalBlockY(MapChipData mapChipData)
 
 void NomalEnemyHitNetX(MapChipData mapChipData)
 {
-	NomalEnemyData nomalenemy = g_NomalEnemyData;
+	EnemyData nomalenemy = g_NomalEnemyData;
 	NetData* net = mapChipData.Ndata;
 
 	const float POS_OFFSET = NOMAL_ENEMY_MAP_COLLISION_OFFSET;
@@ -343,7 +348,7 @@ void NomalEnemyHitNetX(MapChipData mapChipData)
 
 void NomalEnemyHitNetY(MapChipData mapChipData)
 {
-	NomalEnemyData nomalenemy = g_NomalEnemyData;
+	EnemyData nomalenemy = g_NomalEnemyData;
 	NetData* net = mapChipData.Ndata;
 
 	const float POS_OFFSET = NOMAL_ENEMY_MAP_COLLISION_OFFSET;
@@ -379,7 +384,7 @@ void NomalEnemyHitNetY(MapChipData mapChipData)
 	}
 }
 
-void CalcBoxCollision(NomalEnemyData nomalenemy, float& x, float& y, float& w, float& h)
+void CalcBoxCollision(EnemyData nomalenemy, float& x, float& y, float& w, float& h)
 {
 	//矩形
 	x = nomalenemy.pos.x;

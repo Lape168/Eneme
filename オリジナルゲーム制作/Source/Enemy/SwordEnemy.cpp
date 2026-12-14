@@ -7,7 +7,7 @@
 //ソード敵関連
 #define SWORD_ENEMY_MOVE_SPEED (5.5f)
 #define SWORD_ENEMY_DEFAULT_POS_X		(700.0f)
-#define SWORD_ENEMY_DEFAULT_POS_Y		(700.0f)
+#define SWORD_ENEMY_DEFAULT_POS_Y		(650.0f)
 #define SWORD_ENEMY_MAP_COLLISION_OFFSET (0.10f)
 #define SWORD_ENEMY_FROZEN_TIME (600)
 
@@ -17,10 +17,10 @@
 // 重力
 #define SWORD_ENEMY_GRAVITY (0.5f)
 
-void CalcBoxCollisionB(SwordEnemyData swordenemy, float& x, float& y, float& w, float& h);
+void CalcBoxCollisionB(EnemyData swordenemy, float& x, float& y, float& w, float& h);
 
-SwordEnemyData g_SwordEnemyData = { 0 };
-SwordEnemyData g_PrevSwordEnemyData = { 0 };
+EnemyData g_SwordEnemyData = { 0 };
+EnemyData g_PrevSwordEnemyData = { 0 };
 
 SwordEnemyMotion g_EnemyMotion = { 0 };
 
@@ -64,7 +64,10 @@ void StepSwordEnemy()
 	}
 
 	g_PrevSwordEnemyData = g_SwordEnemyData;
+}
 
+void UpdateSwordEnemy()
+{
 	PlayerData* player = GetPlayer();
 	PlayerData* prevplayer = GetPrevPlayer();
 
@@ -73,12 +76,11 @@ void StepSwordEnemy()
 	float diffy = player->pos.y - prevplayer->pos.y;
 
 	//プレイヤーと同じ動きをさせる処理 + 凍っていたら動きを0に
-
 	if (IsInputKey(KEY_LEFT))
 	{
 		if (!g_SwordEnemyData.frozen)
 		{
-			g_SwordEnemyData.move.x = diffx;
+			g_SwordEnemyData.move.x = diffx / 3;
 		}
 		else
 		{
@@ -89,11 +91,11 @@ void StepSwordEnemy()
 	{
 		if (!g_SwordEnemyData.frozen)
 		{
-			g_SwordEnemyData.move.x -= diffx;
+			g_SwordEnemyData.move.x = diffx / 3;
 		}
 		else
 		{
-			g_SwordEnemyData.move.x -= 0;
+			g_SwordEnemyData.move.x = 0;
 		}
 	}
 
@@ -101,7 +103,7 @@ void StepSwordEnemy()
 	{
 		if (!g_SwordEnemyData.frozen)
 		{
-			g_SwordEnemyData.move.y -= diffy;
+			g_SwordEnemyData.move.y = diffy;
 		}
 		else
 		{
@@ -145,11 +147,6 @@ void StepSwordEnemy()
 	{
 		g_SwordEnemyData.frozenTime--;
 	}
-}
-
-void UpdateSwordEnemy()
-{
-	PlayerData* player = GetPlayer();
 
 	// 上昇しているもしくは落ちている場合は空中フラグを立てる
 	if (g_SwordEnemyData.move.y < 0.0f || g_SwordEnemyData.move.y > SWORD_ENEMY_GRAVITY)
@@ -196,16 +193,21 @@ void DrawSwordEnemy()
 {
 	PlayerData* player = GetPlayer();
 
+	float imageWidth = 60;
+	float imageHeight = 65;
+	float drawSwordEnemyX = g_SwordEnemyData.pos.x + (g_SwordEnemyData.boxCollision.width / 2.0f) - (imageWidth / 2.0f);
+	float drawSwordEnemyY = g_SwordEnemyData.pos.y + g_SwordEnemyData.boxCollision.height - imageHeight;
+
 	//プレイヤーより右にいると左を向く
 	if (g_SwordEnemyData.isTurn)
 	{
 		if (g_SwordEnemyData.frozen) //凍っている
 		{
-			DrawGraph(g_SwordEnemyData.pos.x, g_SwordEnemyData.pos.y - 25, g_EnemyMotion.frozenL, TRUE);
+			DrawGraph(drawSwordEnemyX, drawSwordEnemyY, g_EnemyMotion.frozenL, TRUE);
 		}
 		else //凍っていない
 		{
-			DrawGraph(g_SwordEnemyData.pos.x, g_SwordEnemyData.pos.y - 20, g_EnemyMotion.walkL, TRUE);
+			DrawGraph(drawSwordEnemyX, drawSwordEnemyY, g_EnemyMotion.walkL, TRUE);
 		}
 	}
 	//プレイヤーより左にいると右を向く
@@ -213,11 +215,11 @@ void DrawSwordEnemy()
 	{
 		if (g_SwordEnemyData.frozen) //凍っている
 		{
-			DrawGraph(g_SwordEnemyData.pos.x, g_SwordEnemyData.pos.y - 25, g_EnemyMotion.frozenR, TRUE);
+			DrawGraph(drawSwordEnemyX, drawSwordEnemyY, g_EnemyMotion.frozenR, TRUE);
 		}
 		else //凍っていない
 		{
-			DrawGraph(g_SwordEnemyData.pos.x, g_SwordEnemyData.pos.y - 20, g_EnemyMotion.walkR, TRUE);
+			DrawGraph(drawSwordEnemyX, drawSwordEnemyY, g_EnemyMotion.walkR, TRUE);
 		}
 	}
 }
@@ -227,14 +229,14 @@ void FinSwordEnemy()
 
 }
 
-SwordEnemyData* GetSwordEnemy()
+EnemyData* GetSwordEnemy()
 {
 	return &g_SwordEnemyData;
 }
 
 void SwordEnemyHitNormalBlockX(MapChipData mapChipData)
 {
-	SwordEnemyData swordenemy = g_SwordEnemyData;
+	EnemyData swordenemy = g_SwordEnemyData;
 	BlockData* block = mapChipData.data;
 	const float POS_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET * 2;
@@ -270,7 +272,7 @@ void SwordEnemyHitNormalBlockX(MapChipData mapChipData)
 
 void SwordEnemyHitNormalBlockY(MapChipData mapChipData)
 {
-	SwordEnemyData swordenemy = g_SwordEnemyData;
+	EnemyData swordenemy = g_SwordEnemyData;
 	BlockData* block = mapChipData.data;
 	const float POS_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET * 2;
@@ -307,7 +309,7 @@ void SwordEnemyHitNormalBlockY(MapChipData mapChipData)
 
 void SwordEnemyHitNetX(MapChipData mapChipData)
 {
-	SwordEnemyData swordenemy = g_SwordEnemyData;
+	EnemyData swordenemy = g_SwordEnemyData;
 	NetData* net = mapChipData.Ndata;
 	const float POS_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET * 2;
@@ -343,7 +345,7 @@ void SwordEnemyHitNetX(MapChipData mapChipData)
 
 void SwordEnemyHitNetY(MapChipData mapChipData)
 {
-	SwordEnemyData swordenemy = g_SwordEnemyData;
+	EnemyData swordenemy = g_SwordEnemyData;
 	NetData* net = mapChipData.Ndata;
 	const float POS_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = SWORD_ENEMY_MAP_COLLISION_OFFSET * 2;
@@ -378,7 +380,7 @@ void SwordEnemyHitNetY(MapChipData mapChipData)
 	}
 }
 
-void CalcBoxCollisionB(SwordEnemyData swordenemy, float& x, float& y, float& w, float& h)
+void CalcBoxCollisionB(EnemyData swordenemy, float& x, float& y, float& w, float& h)
 {
 	//矩形
 	x = swordenemy.pos.x;

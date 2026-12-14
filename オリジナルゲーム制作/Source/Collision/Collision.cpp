@@ -324,7 +324,7 @@ bool CheckCircleCircle(float circleA_PosX, float circleA_PosY, float circleA_Rad
 void CheckPlayerHitNomalEnemy()
 {
 	PlayerData* player = GetPlayer();
-	NomalEnemyData* nomalenemy = GetNomalEnemy();
+	EnemyData* nomalenemy = GetNomalEnemy();
 
 	float playerleft = player->pos.x;
 	float playerright = player->pos.x + player->boxCollision.height;
@@ -393,7 +393,7 @@ void CheckPlayerHitNomalEnemy()
 void CheckPlayerHitSwordEnemy()
 {
 	PlayerData* player = GetPlayer();
-	SwordEnemyData* swordenemy = GetSwordEnemy();
+	EnemyData* swordenemy = GetSwordEnemy();
 
 	float playerleft = player->pos.x;
 	float playerright = player->pos.x + player->boxCollision.height;
@@ -462,7 +462,7 @@ void CheckPlayerHitSwordEnemy()
 void CheckPlayerBulletHitNomalEnemy()
 {
 	StraightBulletData* bullet = GetStraightBullet();
-	NomalEnemyData* nomalenemy = GetNomalEnemy();
+	EnemyData* nomalenemy = GetNomalEnemy();
 
 	float bulletleft = bullet->pos.x;
 	float bulletright = bullet->pos.x + bullet->BoxCollison.height;
@@ -489,7 +489,7 @@ void CheckPlayerBulletHitNomalEnemy()
 void CheckPlayerBulletHitSwordEnemy()
 {
 	StraightBulletData* bullet = GetStraightBullet();
-	SwordEnemyData* swordenemy = GetSwordEnemy();
+	EnemyData* swordenemy = GetSwordEnemy();
 
 	float bulletleft = bullet->pos.x;
 	float bulletright = bullet->pos.x + bullet->BoxCollison.height;
@@ -515,52 +515,48 @@ void CheckPlayerBulletHitSwordEnemy()
 
 void CheckNomalEnemyHitSwordEnemy()
 {
-	SwordEnemyData* swordenemy = GetSwordEnemy();
-	NomalEnemyData* nomalenemy = GetNomalEnemy();
-
-	//float nomalenemyleft = nomalenemy->pos.x;
-	//float nomalenemyright = nomalenemy->pos.x + nomalenemy->boxCollision.height;
-	//float nomalenemytop = nomalenemy->pos.y;
-	//float nomalenemybottom = nomalenemy->pos.y + nomalenemy->boxCollision.width;
-
-	//float swordenemyleft = swordenemy->pos.x;
-	//float swordenemyright = swordenemy->pos.x + swordenemy->boxCollision.height;
-	//float swordenemytop = swordenemy->pos.y;
-	//float swordenemybottom = swordenemy->pos.y + swordenemy->boxCollision.width;
-
+	EnemyData* swordenemy = GetSwordEnemy();
+	EnemyData* nomalenemy = GetNomalEnemy();
 
 	if (CheckSquareSquare(nomalenemy->pos.x, nomalenemy->pos.y - nomalenemy->move.y, NOMAL_ENEMY_BOX_COLLISION_WIDTH, NOMAL_ENEMY_BOX_COLLISION_HEIGHT,
 		swordenemy->pos.x, swordenemy->pos.y, SWORD_ENEMY_BOX_COLLISION_WIDTH, SWORD_ENEMY_BOX_COLLISION_HEIGHT))
 	{
-		// 左からあたったか
-		if (nomalenemy->move.x > 0.0f)
+		//当たり判定の大きさから重なってるところの幅を求める
+		float diff = NOMAL_ENEMY_BOX_COLLISION_WIDTH - fabs(nomalenemy->pos.x - swordenemy->pos.x);
+		//半分にしてお互いに押し出す数値を求める
+		float move = diff / 2.0f;
+
+		// ノーマルが左にいる
+		if (nomalenemy->pos.x < swordenemy->pos.x)
 		{
-			// 左に押し出す
-			nomalenemy->pos.x -= (nomalenemy->pos.x + NOMAL_ENEMY_BOX_COLLISION_WIDTH) - swordenemy->pos.x;
+			//左にいるやつがマイナスされて、右にいる奴はプラスされる
+			nomalenemy->pos.x += -move;
+			swordenemy->pos.x += move;
 		}
-		// 右からあたったか
-		else if (nomalenemy->move.x < 0.0f)
+		else
 		{
-			// 右に押し出す
-			nomalenemy->pos.x += (swordenemy->pos.x + SWORD_ENEMY_BOX_COLLISION_WIDTH) - nomalenemy->pos.x;
+			//左にいるやつがマイナスされて、右にいる奴はプラスされる
+			nomalenemy->pos.x += move;
+			swordenemy->pos.x += -move;
 		}
+
 	}
+
+	CheckMapNomalEnemyCollision();
+	CheckMapSwordEnemyCollision();
 
 	if (CheckSquareSquare(nomalenemy->pos.x, nomalenemy->pos.y, NOMAL_ENEMY_BOX_COLLISION_WIDTH, NOMAL_ENEMY_BOX_COLLISION_HEIGHT,
 		swordenemy->pos.x, swordenemy->pos.y, SWORD_ENEMY_BOX_COLLISION_WIDTH, SWORD_ENEMY_BOX_COLLISION_HEIGHT))
 	{
-		// 上からあたったか
-		if (nomalenemy->move.y > 0.0f)
+		float diff = NOMAL_ENEMY_BOX_COLLISION_HEIGHT - fabs(nomalenemy->pos.y - swordenemy->pos.y);
+
+		if (nomalenemy->pos.y < swordenemy->pos.y)
 		{
-			// 上に押し出す
-			nomalenemy->pos.y -= (nomalenemy->pos.y + NOMAL_ENEMY_BOX_COLLISION_HEIGHT) - swordenemy->pos.y;
-			nomalenemy->isAir = false;
+			nomalenemy->pos.y += -diff;
 		}
-		// 下からあたったか
-		else if (nomalenemy->move.y < 0.0f)
+		else
 		{
-			// 下に押し出す
-			nomalenemy->pos.y += (swordenemy->pos.y + SWORD_ENEMY_BOX_COLLISION_HEIGHT) - nomalenemy->pos.y;
+			swordenemy->pos.y += -diff;
 		}
 	}
 
@@ -570,7 +566,7 @@ void CheckPlayerHitSword()
 {
 	PlayerData* player = GetPlayer();
 	SwordData* sword = GetSword();
-	SwordEnemyData* swordenemy = GetSwordEnemy();
+	EnemyData* swordenemy = GetSwordEnemy();
 
 	float playerleft = player->pos.x;
 	float playerright = player->pos.x + player->boxCollision.height;
@@ -604,61 +600,60 @@ void CheckPlayerHitSword()
 void CheckSwordHitNet()
 {
 	NetData* net = GetNets();
-	SwordData* sword = GetSword();
-	SwordEnemyData* swordenemy = GetSwordEnemy();
 
-	float netleft = net->pos.x;
-	float netright = net->pos.x + MAP_CHIP_HEIGHT;
-	float nettop = net->pos.y;
-	float netbottom = net->pos.y + MAP_CHIP_WIDTH;
-
-	float swordleft = sword->pos.x;
-	float swordright = sword->pos.x + sword->boxCollision.height;
-	float swordtop = sword->pos.y;
-	float swordbottom = sword->pos.y + sword->boxCollision.width;
-
-	if (CheckRotRectAndRect(
-		sword->pos.x + SWORD_BOXCOLLISION_OFFEST_X + sword->boxCollision.width / 2,
-		sword->pos.y + SWORD_BOXCOLLISION_OFFEST_Y + sword->boxCollision.height / 2,
-		sword->boxCollision.width,
-		sword->boxCollision.height,
-		sword->rad,
-		net->pos.x,
-		net->pos.y,
-		MAP_CHIP_WIDTH,
-		MAP_CHIP_HEIGHT)
-		)
+	for (int i = 0; i < BLOCK_MAX; i++, net++)
 	{
-		if (!swordenemy->frozen)
+		if (net->type != NET) continue;
+
+		SwordData* sword = GetSword();
+		EnemyData* swordenemy = GetSwordEnemy();
+
+		float netleft = net->pos.x;
+		float netright = net->pos.x + MAP_CHIP_HEIGHT;
+		float nettop = net->pos.y;
+		float netbottom = net->pos.y + MAP_CHIP_WIDTH;
+
+		float swordleft = sword->pos.x;
+		float swordright = sword->pos.x + sword->boxCollision.height;
+		float swordtop = sword->pos.y;
+		float swordbottom = sword->pos.y + sword->boxCollision.width;
+
+		if (CheckRotRectAndRect(
+			sword->pos.x + SWORD_BOXCOLLISION_OFFEST_X + sword->boxCollision.width / 2,
+			sword->pos.y + SWORD_BOXCOLLISION_OFFEST_Y + sword->boxCollision.height / 2,
+			sword->boxCollision.width,
+			sword->boxCollision.height,
+			sword->rad,
+			net->pos.x,
+			net->pos.y,
+			MAP_CHIP_WIDTH,
+			MAP_CHIP_HEIGHT)
+			)
 		{
-			SwordHitNet();
+			if (!swordenemy->frozen)
+			{
+				SwordHitNet(net);
+			}
 		}
 	}
-
 }
 
 void CheckCollision()
 {
-	// プレイヤーとマップの当たり判定
-	ChceckMapPlayerCollision();
-	//通常敵とマップの当たり判定
-	CheckMapNomalEnemyCollision();
-	//ソード敵とマップの当たり判定
-	CheckMapSwordEnemyCollision();
 	//通常敵とプレイヤーの当たり判定
-//	CheckPlayerHitNomalEnemy();
+	CheckPlayerHitNomalEnemy();
 	//ソード敵とプレイヤーの当たり判定
-//	CheckPlayerHitSwordEnemy();
+	CheckPlayerHitSwordEnemy();
 	//通常敵とソード敵の当たり判定 
-	CheckNomalEnemyHitSwordEnemy();
+//	CheckNomalEnemyHitSwordEnemy();
 	//プレイヤーの撃った弾と通常敵の当たり判定
 	CheckPlayerBulletHitNomalEnemy();
 	//プレイヤーの撃った弾とソード敵の当たり判定
 	CheckPlayerBulletHitSwordEnemy();
 	//プレイヤーと剣の当たり判定
-//	CheckPlayerHitSword();
+	CheckPlayerHitSword();
 	//剣とネットの当たり判定
-	CheckSwordHitNet();
+//	CheckSwordHitNet();
 	//鍵とプレイ当たり判定
 	CheckKeyHitPlayer();
 	//プレイヤーとゴールの当たり判定

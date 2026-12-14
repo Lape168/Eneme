@@ -1,6 +1,7 @@
 #pragma once
 #include "DxLib.h"
 #include "../Collision/Collision.h"
+#include "../Map/MapParameter.h"
 
 #define SWORD_BOX_COLLISION_WIDTH (10)
 #define SWORD_BOX_COLLISION_HEIGHT (50)
@@ -28,6 +29,6 @@ void FinSword();
 SwordData* GetSword();
 
 //“–‚½‚è”»’è
-void SwordHitNet();
+void SwordHitNet(NetData* net);
 
 

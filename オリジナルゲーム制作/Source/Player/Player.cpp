@@ -438,6 +438,9 @@ void PlayerHitNetX(MapChipData mapChipData)
 {
 	PlayerData player = g_PlayerData;
 	NetData* net = mapChipData.Ndata;
+
+	if (!net->active) return;
+
 	const float POS_OFFSET = PLAYER_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = PLAYER_MAP_COLLISION_OFFSET * 2;
 
@@ -474,6 +477,9 @@ void PlayerHitNetY(MapChipData mapChipData)
 {
 	PlayerData player = g_PlayerData;
 	NetData* net = mapChipData.Ndata;
+
+	if (!net->active) return;
+
 	const float POS_OFFSET = PLAYER_MAP_COLLISION_OFFSET;
 	const float SIZE_OFFSET = PLAYER_MAP_COLLISION_OFFSET * 2;
 
@@ -517,7 +523,7 @@ void CalcBoxCollision(PlayerData player, float& x, float& y, float& w, float& h)
 
 void PlayerDead()
 {
-	g_PlayerData.active = false;
+	//	g_PlayerData.active = false;
 }
 
 void PlayerHitNomalEnemy()

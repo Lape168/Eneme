@@ -28,7 +28,7 @@ void StartSword()
 
 void StepSword()
 {
-	SwordEnemyData* sword = GetSwordEnemy();
+	EnemyData* sword = GetSwordEnemy();
 
 	g_SwordData.pos.x = sword->pos.x + 2 + cosf(g_SwordData.rad) * 30.0f;
 	g_SwordData.pos.y = sword->pos.y + 15 + sinf(g_SwordData.rad) * 30.0f;
@@ -40,7 +40,7 @@ void UpdateSword()
 	g_SwordData.pos.x += g_SwordData.move.x;
 	g_SwordData.pos.y += g_SwordData.move.y;
 
-	SwordEnemyData* sword = GetSwordEnemy();
+	EnemyData* sword = GetSwordEnemy();
 
 	if (!sword->frozen)
 	{
@@ -63,9 +63,7 @@ SwordData* GetSword()
 	return &g_SwordData;
 }
 
-void SwordHitNet()
+void SwordHitNet(NetData* net)
 {
-	NetData* net = GetNets();
-
-	!net->active;
+	net->active = false;
 }

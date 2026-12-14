@@ -20,7 +20,7 @@ void UpdateNomalEnemy();
 void DrawNomalEnemy();
 void FinNomalEnemy();
 
-NomalEnemyData* GetNomalEnemy();
+EnemyData* GetNomalEnemy();
 
 // “–‚½‚è”»’è
 void NomalEnemyHitNormalBlockX(MapChipData mapChipData);

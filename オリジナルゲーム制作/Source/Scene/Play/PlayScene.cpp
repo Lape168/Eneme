@@ -86,12 +86,18 @@ void UpdatePlayScene()
 	// マップ更新
 	// プレイヤー更新
 	UpdatePlayer();
+	// プレイヤーとマップの当たり判定
+	ChceckMapPlayerCollision();
 	
 	//弾を更新
 	UpdateBullet();
 
 	//敵を更新
 	UpdateEnemy();
+	//通常敵とマップの当たり判定
+	CheckMapNomalEnemyCollision();
+	//ソード敵とマップの当たり判定
+	CheckMapSwordEnemyCollision();
 
 	//剣を更新
 	UpdateSword();

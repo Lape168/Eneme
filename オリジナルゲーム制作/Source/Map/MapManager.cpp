@@ -85,6 +85,7 @@ void ChceckMapPlayerCollision()
 
 			// マップチップ番号を取得
 			MapChipData mapChipData = GetMapChipData(x, y);
+
 			switch (mapChipData.mapChip)
 			{
 			case NORMAL_BLOCK:
@@ -135,7 +136,7 @@ void ChceckMapPlayerCollision()
 
 void CheckMapNomalEnemyCollision()
 {
-	NomalEnemyData* nomalenemy = GetNomalEnemy();
+	EnemyData* nomalenemy = GetNomalEnemy();
 	// 通常敵の足元の座標をマップチップのインデックスに変換
 	int nomalenemyX = (int)(nomalenemy->pos.x / MAP_CHIP_WIDTH);
 	int nomalenemyY = (int)((nomalenemy->pos.y + NOMAL_ENEMY_HEIGHT) / MAP_CHIP_HEIGHT);
@@ -166,9 +167,9 @@ void CheckMapNomalEnemyCollision()
 			case NORMAL_BLOCK:
 				NomalEnemyHitNormalBlockX(mapChipData);
 				break;
-			case NET:
-				NomalEnemyHitNetX(mapChipData);
-				break;
+			//case NET:
+			//	NomalEnemyHitNetX(mapChipData);
+			//	break;
 			}
 		}
 	}
@@ -193,9 +194,9 @@ void CheckMapNomalEnemyCollision()
 			case NORMAL_BLOCK:
 				NomalEnemyHitNormalBlockY(mapChipData);
 				break;
-			case NET:
-				NomalEnemyHitNetY(mapChipData);
-				break;
+			//case NET:
+			//	NomalEnemyHitNetY(mapChipData);
+			//	break;
 			}
 		}
 	}
@@ -203,7 +204,7 @@ void CheckMapNomalEnemyCollision()
 
 void CheckMapSwordEnemyCollision()
 {
-	SwordEnemyData* swordenemy = GetSwordEnemy();
+	EnemyData* swordenemy = GetSwordEnemy();
 	// 通常敵の足元の座標をマップチップのインデックスに変換
 	int swordenemyX = (int)(swordenemy->pos.x / MAP_CHIP_WIDTH);
 	int swordenemyY = (int)((swordenemy->pos.y + SWORD_ENEMY_HEIGHT) / MAP_CHIP_HEIGHT);
