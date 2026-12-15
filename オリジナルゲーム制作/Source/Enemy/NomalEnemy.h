@@ -13,7 +13,7 @@ constexpr auto NOMAL_ENEMY_BOX_COLLISION_WIDTH = (45);
 constexpr auto NOMAL_ENEMY_BOX_COLLISION_HEIGHT = (50);
 
 void InitNomalEnemy();
-void StartNomalEnemy();
+void CreateNomalEnemy(VECTOR pos);
 void LoadNomalEnemy();
 void StepNomalEnemy();
 void UpdateNomalEnemy();

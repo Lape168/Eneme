@@ -3,6 +3,7 @@
 #include "Play/PlayScene.h"
 #include "GameClear/GameClearScene.h"
 #include "GameOver/GameOverScene.h"
+#include "Result/Result.h"
 
 // 最初に開かれるシーンを初期値にする
 Scene g_NowScene = SCENE_PLAY;
@@ -81,6 +82,9 @@ void InitScene()
 	case SCENE_PLAY:	// プレイ
 		InitPlayScene();
 		break;
+	case SCENE_RESULT:
+		InitResultScene(); //リザルト
+		break;
 
 	case SCENE_GAME_CLEAR:	// ゲームクリア
 		InitGameClearScene();
@@ -103,6 +107,9 @@ void LoadScene()
 
 	case SCENE_PLAY:	// プレイ
 		LoadPlayScene();
+		break;
+	case SCENE_RESULT:
+		LoadResultScene(); //リザルト
 		break;
 
 	case SCENE_GAME_CLEAR:	// ゲームクリア
@@ -127,6 +134,9 @@ void StartScene()
 	case SCENE_PLAY:	// プレイ
 		StartPlayScene();
 		break;
+	case SCENE_RESULT:
+		StartResultScene(); //リザルト
+		break;
 
 	case SCENE_GAME_CLEAR:	// ゲームクリア
 		StartGameClearScene();
@@ -149,6 +159,9 @@ void StepScene()
 
 	case SCENE_PLAY:	// プレイ
 		StepPlayScene();
+		break;
+	case SCENE_RESULT:
+		StepResultScene(); //リザルト
 		break;
 
 	case SCENE_GAME_CLEAR:	// ゲームクリア
@@ -173,6 +186,9 @@ void UpdateScene()
 	case SCENE_PLAY:	// プレイ
 		UpdatePlayScene();
 		break;
+	case SCENE_RESULT:
+		UpdateResultScene(); //リザルト
+		break;
 
 	case SCENE_GAME_CLEAR:	// ゲームクリア
 		UpdateGameClearScene();
@@ -196,6 +212,9 @@ void DrawScene()
 	case SCENE_PLAY:	// プレイ
 		DrawPlayScene();
 		break;
+	case SCENE_RESULT:
+		DrawResultScene(); //リザルト
+		break;
 
 	case SCENE_GAME_CLEAR:	// ゲームクリア
 		DrawGameClearScene();
@@ -218,6 +237,9 @@ void FinScene()
 
 	case SCENE_PLAY:	// プレイ
 		FinPlayScene();
+		break;
+	case SCENE_RESULT:
+		FinResultScene(); //リザルト
 		break;
 
 	case SCENE_GAME_CLEAR:	// ゲームクリア

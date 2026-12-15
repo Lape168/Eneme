@@ -3,6 +3,7 @@
 #include "../Input/Input.h"
 #include "../Player/Player.h"
 #include <math.h>
+#include "../Weapon/Sword.h"
 
 //ソード敵関連
 #define SWORD_ENEMY_MOVE_SPEED (5.5f)
@@ -26,18 +27,25 @@ SwordEnemyMotion g_EnemyMotion = { 0 };
 
 void InitSwordEnemy()
 {
-	g_SwordEnemyData.pos.x = SWORD_ENEMY_DEFAULT_POS_X;
-	g_SwordEnemyData.pos.y = SWORD_ENEMY_DEFAULT_POS_Y;
+	g_SwordEnemyData.pos.x = 0;
+	g_SwordEnemyData.pos.y = 0;
 	g_SwordEnemyData.move.x = 0;
 	g_SwordEnemyData.move.y = 0;
 	g_SwordEnemyData.frozenTime = 0;
 }
 
-void StartSwordEnemy()
+void CreateSwordEnemy(VECTOR pos)
 {
+	g_SwordEnemyData.active = true;
+
+	g_SwordEnemyData.pos.x = pos.x;
+	g_SwordEnemyData.pos.y = pos.y;
 	// 矩形判定設定
 	g_SwordEnemyData.boxCollision.width = SWORD_ENEMY_BOX_COLLISION_WIDTH;
 	g_SwordEnemyData.boxCollision.height = SWORD_ENEMY_BOX_COLLISION_HEIGHT;
+
+	//剣を開始
+	CreateSword(&g_SwordEnemyData);
 }
 
 void LoadSwordEnemy()
@@ -68,6 +76,8 @@ void StepSwordEnemy()
 
 void UpdateSwordEnemy()
 {
+	if (!g_SwordEnemyData.active) return;
+
 	PlayerData* player = GetPlayer();
 	PlayerData* prevplayer = GetPrevPlayer();
 
@@ -113,9 +123,9 @@ void UpdateSwordEnemy()
 
 	float dir = player->pos.x - g_SwordEnemyData.pos.x;
 
-	float min = fabs(dir) < SWORD_ENEMY_MOVE_SPEED / 5 ?
+	float min = fabs(dir) < SWORD_ENEMY_MOVE_SPEED / 3 ?
 		fabs(dir) :
-		SWORD_ENEMY_MOVE_SPEED / 5;
+		SWORD_ENEMY_MOVE_SPEED / 3;
 
 	//自動追尾
 	if (dir > 0)
@@ -191,6 +201,8 @@ void UpdateSwordEnemy()
 
 void DrawSwordEnemy()
 {
+	if (!g_SwordEnemyData.active) return;
+
 	PlayerData* player = GetPlayer();
 
 	float imageWidth = 60;

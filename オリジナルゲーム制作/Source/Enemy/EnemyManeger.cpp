@@ -1,5 +1,5 @@
 #include "EnemyManager.h"
-#include "../Enemy/Nomal.h"
+#include "../Enemy/NomalEnemy.h"
 #include "../Enemy/SwordEnemy.h"
 
 void InitEnemy()
@@ -10,8 +10,7 @@ void InitEnemy()
 
 void StartEnemy()
 {
-	StartNomalEnemy();
-	StartSwordEnemy();
+
 }
 
 void LoadEnemy()

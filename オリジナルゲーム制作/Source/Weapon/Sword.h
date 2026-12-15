@@ -2,6 +2,7 @@
 #include "DxLib.h"
 #include "../Collision/Collision.h"
 #include "../Map/MapParameter.h"
+#include "../Enemy/Enemy.Parameter.h"
 
 #define SWORD_BOX_COLLISION_WIDTH (10)
 #define SWORD_BOX_COLLISION_HEIGHT (50)
@@ -20,7 +21,7 @@ struct SwordData
 
 void InitSword();
 void LoadSword();
-void StartSword();
+void CreateSword(EnemyData* sword);
 void StepSword();
 void UpdateSword();
 void DrawSword();

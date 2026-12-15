@@ -13,7 +13,7 @@ constexpr auto SWORD_ENEMY_BOX_COLLISION_WIDTH = (45);
 constexpr auto SWORD_ENEMY_BOX_COLLISION_HEIGHT = (50);
 
 void InitSwordEnemy();
-void StartSwordEnemy();
+void CreateSwordEnemy(VECTOR pos);
 void LoadSwordEnemy();
 void StepSwordEnemy();
 void UpdateSwordEnemy();

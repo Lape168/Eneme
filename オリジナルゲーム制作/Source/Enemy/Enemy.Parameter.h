@@ -6,7 +6,7 @@ enum EnemyType
 {
 	NOMAL,
 	SWORD,
-	BOMB,
+	MIRROR,
 };
 
 struct EnemyData
@@ -21,6 +21,9 @@ struct EnemyData
 	VECTOR pos;
 	VECTOR move;
 	BoxCollision boxCollision;
+
+	bool isMirror;
+	bool isSword;
 };
 
 
@@ -37,6 +40,18 @@ struct EnemyMotion
 };
 
 struct SwordEnemyMotion
+{
+	int walkR;									//右方向の移動
+	int jump_upR;								//右方向のジャンプの上り
+	int jump_fallR;								//右方向のジャンプの下り
+	int walkL;									//左方向の移動
+	int jump_upL;								//左方向のジャンプの上り
+	int jump_fallL;								//左方向のジャンプの下り
+	int frozenR;								//右方向の凍ったとき
+	int frozenL;								//左方向の凍ったとき
+};
+
+struct MirrorEnemyMotion
 {
 	int walkR;									//右方向の移動
 	int jump_upR;								//右方向のジャンプの上り

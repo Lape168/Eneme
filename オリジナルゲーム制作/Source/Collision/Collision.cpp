@@ -2,7 +2,7 @@
 #include "Collision.h"
 #include "../Player/Player.h"
 #include "../Enemy/EnemyManager.h"
-#include "../Enemy/Nomal.h"
+#include "../Enemy/NomalEnemy.h"
 #include "../Enemy/SwordEnemy.h"
 #include "../Bullet/BulletManager.h"
 #include "../Bullet/StraightBullet.h"
@@ -653,7 +653,7 @@ void CheckCollision()
 	//プレイヤーと剣の当たり判定
 	CheckPlayerHitSword();
 	//剣とネットの当たり判定
-//	CheckSwordHitNet();
+	CheckSwordHitNet();
 	//鍵とプレイ当たり判定
 	CheckKeyHitPlayer();
 	//プレイヤーとゴールの当たり判定

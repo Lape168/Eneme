@@ -1,8 +1,9 @@
-#include "Nomal.h"
+#include "NomalEnemy.h"
 #include "../Enemy/Enemy.Parameter.h"
 #include "../Input/Input.h"
 #include "../Player/Player.h"
 #include <math.h>
+#include "../Weapon/Sword.h"
 
 //ノーマル敵関連
 #define NOMAL_ENEMY_MOVE_SPEED (5.5f)
@@ -15,7 +16,7 @@
 #define NOMAL_ENEMY_JUMP_POWER (10.0f)
 
 // 重力
-#define NOMAL_ENEMY_GRAVITY (0.5f)
+#define NOMAL_ENEMY_GRAVITY (0.45f)
 
 void CalcBoxCollision(EnemyData nomalenemy, float& x, float& y, float& w, float& h);
 
@@ -26,15 +27,19 @@ EnemyMotion g_EnemyMotion = { 0 };
 
 void InitNomalEnemy()
 {
-	g_NomalEnemyData.pos.x = NOMAL_ENEMY_DEFAULT_POS_X;
-	g_NomalEnemyData.pos.y = NOMAL_ENEMY_DEFAULT_POS_Y;
+	g_NomalEnemyData.pos.x = 0;
+	g_NomalEnemyData.pos.y = 0;
 	g_NomalEnemyData.move.x = 0;
 	g_NomalEnemyData.move.y = 0;
 	g_NomalEnemyData.frozenTime = 0;
 }
 
-void StartNomalEnemy()
+void CreateNomalEnemy(VECTOR pos)
 {
+	g_NomalEnemyData.active = true;
+
+	g_NomalEnemyData.pos.x = pos.x;
+	g_NomalEnemyData.pos.y = pos.y;
 	// 矩形判定設定
 	g_NomalEnemyData.boxCollision.width = NOMAL_ENEMY_BOX_COLLISION_WIDTH;
 	g_NomalEnemyData.boxCollision.height = NOMAL_ENEMY_BOX_COLLISION_HEIGHT;
@@ -51,6 +56,8 @@ void LoadNomalEnemy()
 
 void StepNomalEnemy()
 {
+	if (!g_NomalEnemyData.active) return;
+
 	g_NomalEnemyData.move.x = 0.0f;
 
 	//重力
@@ -70,37 +77,48 @@ void StepNomalEnemy()
 
 	g_PrevNomalEnemyData = g_NomalEnemyData;
 
-	PlayerData* player = GetPlayer();
-	//プレイヤーと同じ動きをさせる処理 + 凍っていたら動きを0に
+}
 
-	if (IsInputKey(KEY_LEFT))
-	{
-		if (!g_NomalEnemyData.frozen)
-		{
-			g_NomalEnemyData.move.x = -NOMAL_ENEMY_MOVE_SPEED / 2;
-		}
-		else
-		{
-			g_NomalEnemyData.move.x = 0;
-		}
-	}
-	if (IsInputKey(KEY_RIGHT))
-	{
-		if (!g_NomalEnemyData.frozen)
-		{
-			g_NomalEnemyData.move.x = NOMAL_ENEMY_MOVE_SPEED / 2;
-		}
-		else
-		{
-			g_NomalEnemyData.move.x = 0;
-		}
-	}
+void UpdateNomalEnemy()
+{
+	if (!g_NomalEnemyData.active) return;
+
+	PlayerData* player = GetPlayer();
+	PlayerData* prevplayer = GetPrevPlayer();
+
+	float diffx = player->pos.x - prevplayer->pos.x;
+
+	float diffy = player->pos.y - prevplayer->pos.y;
+
+	//プレイヤーと同じ動きをさせる処理 + 凍っていたら動きを0に
+	//if (IsInputKey(KEY_LEFT))
+	//{
+	//	if (!g_NomalEnemyData.frozen)
+	//	{
+	//		g_NomalEnemyData.move.x = diffx;
+	//	}
+	//	else
+	//	{
+	//		g_NomalEnemyData.move.x = 0;
+	//	}
+	//}
+	//if (IsInputKey(KEY_RIGHT))
+	//{
+	//	if (!g_NomalEnemyData.frozen)
+	//	{
+	//		g_NomalEnemyData.move.x = diffx;
+	//	}
+	//	else
+	//	{
+	//		g_NomalEnemyData.move.x = 0;
+	//	}
+	//}
 
 	if (IsTriggerKey(KEY_SPACE) && !g_NomalEnemyData.isAir)
 	{
 		if (!g_NomalEnemyData.frozen)
 		{
-			g_NomalEnemyData.move.y -= NOMAL_ENEMY_JUMP_POWER;
+			g_NomalEnemyData.move.y = diffy;
 		}
 		else
 		{
@@ -108,6 +126,7 @@ void StepNomalEnemy()
 		}
 	}
 
+	//計算
 	float dir = player->pos.x - g_NomalEnemyData.pos.x;
 
 	float min = fabs(dir) < NOMAL_ENEMY_MOVE_SPEED / 5 ?
@@ -136,18 +155,8 @@ void StepNomalEnemy()
 		{
 			g_NomalEnemyData.move.x -= 0;
 		}
-
 	}
 
-	//凍っている時間の処理
-	if (g_NomalEnemyData.frozen == true)
-	{
-		g_NomalEnemyData.frozenTime--;
-	}
-}
-
-void UpdateNomalEnemy()
-{
 	// 上昇しているもしくは落ちている場合は空中フラグを立てる
 	if (g_NomalEnemyData.move.y < 0.0f || g_NomalEnemyData.move.y > NOMAL_ENEMY_GRAVITY)
 	{
@@ -158,8 +167,6 @@ void UpdateNomalEnemy()
 	{
 		g_NomalEnemyData.frozen = false;
 	}
-
-	PlayerData* player = GetPlayer();
 
 	//プレイヤーより右にいると左を向く
 	if (player->pos.x < g_NomalEnemyData.pos.x)
@@ -186,6 +193,12 @@ void UpdateNomalEnemy()
 		}
 	}
 
+	//凍っている時間の処理
+	if (g_NomalEnemyData.frozen == true)
+	{
+		g_NomalEnemyData.frozenTime--;
+	}
+
 	//移動処理
 	g_NomalEnemyData.pos.x += g_NomalEnemyData.move.x;
 	g_NomalEnemyData.pos.y += g_NomalEnemyData.move.y;
@@ -193,6 +206,8 @@ void UpdateNomalEnemy()
 
 void DrawNomalEnemy()
 {
+	if (!g_NomalEnemyData.active) return;
+
 	PlayerData* player = GetPlayer();
 
 	float imageWidth = 60;

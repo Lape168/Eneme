@@ -49,6 +49,9 @@
     <Filter Include="Source\Weapon">
       <UniqueIdentifier>{715489c0-f82e-4b11-a714-6832419e4a2d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Scene\Result">
+      <UniqueIdentifier>{c0290b79-8ba0-44a0-b7c0-852b5a362ae0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -99,13 +102,10 @@
     <ClCompile Include="Source\Collision\Collision.cpp">
       <Filter>Source\Collision</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Enemy\Bomb.cpp">
-      <Filter>Source\Enemy</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Enemy\EnemyManeger.cpp">
       <Filter>Source\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Enemy\Nomal.cpp">
+    <ClCompile Include="Source\Enemy\NomalEnemy.cpp">
       <Filter>Source\Enemy</Filter>
     </ClCompile>
     <ClCompile Include="Source\Enemy\SwordEnemy.cpp">
@@ -125,6 +125,12 @@
     </ClCompile>
     <ClCompile Include="Source\Map\Goal.cpp">
       <Filter>Source\Map</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\Result\Result.cpp">
+      <Filter>Source\Scene\Result</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Enemy\MirrorEnemy.cpp">
+      <Filter>Source\Enemy</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -185,16 +191,13 @@
     <ClInclude Include="Source\Enemy\SwordEnemy.h">
       <Filter>Source\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Enemy\Bomb.h">
-      <Filter>Source\Enemy</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Enemy\Enemy.Parameter.h">
       <Filter>Source\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="Source\Enemy\EnemyManager.h">
       <Filter>Source\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Enemy\Nomal.h">
+    <ClInclude Include="Source\Enemy\NomalEnemy.h">
       <Filter>Source\Enemy</Filter>
     </ClInclude>
     <ClInclude Include="Source\Map\BreakBlock.h">
@@ -211,6 +214,12 @@
     </ClInclude>
     <ClInclude Include="Source\Map\Goal.h">
       <Filter>Source\Map</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Result\Result.h">
+      <Filter>Source\Scene\Result</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Enemy\MirrorEnemy.h">
+      <Filter>Source\Enemy</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

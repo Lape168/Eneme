@@ -8,7 +8,7 @@
 #include "Key.h"
 #include "../Player/Player.h"
 #include "../Enemy/EnemyManager.h"
-#include "../Enemy/Nomal.h"
+#include "../Enemy/NomalEnemy.h"
 #include "../Enemy/SwordEnemy.h"
 
 // キャラクターの周囲何マスまでチェックするか
@@ -235,9 +235,9 @@ void CheckMapSwordEnemyCollision()
 			case NORMAL_BLOCK:
 				SwordEnemyHitNormalBlockX(mapChipData);
 				break;
-			case NET:
-				SwordEnemyHitNetX(mapChipData);
-				break;
+			//case NET:
+			//	SwordEnemyHitNetX(mapChipData);
+			//	break;
 			}
 		}
 	}
@@ -262,9 +262,9 @@ void CheckMapSwordEnemyCollision()
 			case NORMAL_BLOCK:
 				SwordEnemyHitNormalBlockY(mapChipData);
 				break;
-			case NET:
-				SwordEnemyHitNetX(mapChipData);
-				break;
+			//case NET:
+			//	SwordEnemyHitNetX(mapChipData);
+			//	break;
 			}
 		}
 	}

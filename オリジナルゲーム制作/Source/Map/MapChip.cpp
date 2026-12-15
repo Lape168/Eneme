@@ -7,16 +7,27 @@
 #include "Net.h"
 #include "Goal.h"
 #include "Key.h"
+#include "../Enemy/NomalEnemy.h"
+#include "../Enemy/SwordEnemy.h"
 
 MapChipData g_MapChip[MAP_CHIP_Y_NUM][MAP_CHIP_X_NUM] = { 0 };
 
+//ステージのカウント
+int LoadCount = 1;
 
 void LoadMapChipData()
 {
+	char path1[32] = "Data/Map/Map";
+	char path2[32] = ".bin";
+
+	sprintf_s(path1, "%s%d%s", path1, LoadCount, path2);
+
 	FILE* fp;
-	if (fopen_s(&fp, "Data/Map/Map.bin", "rb") != 0)return;
-	
-	for (int i = 0;i < MAP_CHIP_Y_NUM; i++)
+	if (fopen_s(&fp, path1, "rb") != 0)return;
+
+	LoadCount++;
+
+	for (int i = 0; i < MAP_CHIP_Y_NUM; i++)
 	{
 		for (int j = 0; j < MAP_CHIP_X_NUM; j++)
 		{
@@ -30,7 +41,7 @@ void LoadMapChipData()
 
 void CreateMap()
 {
-	for (int i = 0;i < MAP_CHIP_Y_NUM; i++)
+	for (int i = 0; i < MAP_CHIP_Y_NUM; i++)
 	{
 		for (int j = 0; j < MAP_CHIP_X_NUM; j++)
 		{
@@ -60,6 +71,13 @@ void CreateMap()
 				break;
 			case KEY:
 				g_MapChip[i][j].Kdata = CreateKey(type, pos);
+				break;
+			case ENEMY_NORMAL_POSITION:
+				CreateNomalEnemy(pos);
+				break;
+			case ENEMY_SWORD_POSITION:
+				CreateSwordEnemy(pos);
+				break;
 			}
 		}
 	}

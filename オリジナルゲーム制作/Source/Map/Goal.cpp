@@ -1,6 +1,7 @@
 #include "Goal.h"
 #include "../Camera/Camera.h"
 #include "../Player/Player.h"
+#include "../Scene/SceneManager.h"
 
 GoalData g_Goal[BLOCK_MAX] = { 0 };
 int g_GoalHandle[BLOCK_TYPE_MAX] = { 0 };
@@ -97,7 +98,7 @@ void CheckGoalHitPlayer()
 					player->boxCollision.height)
 					)
 				{
-					goal->active = false;
+					ChangeScene(SCENE_RESULT);
 				}
 			}
 		}
