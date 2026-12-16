@@ -43,6 +43,7 @@ void InitPlayer()
 	g_PlayerData.move.x = 0.0f;
 	g_PlayerData.move.y = 0.0f;
 	g_PlayerData.bulletInterval = 0;
+	g_PlayerData.hasKey = 0;
 	g_PlayerData.active = false;
 
 	// \‘¢‘Ì‚Ímemset‚Å0‰Šú‰»‚Å‚«‚é

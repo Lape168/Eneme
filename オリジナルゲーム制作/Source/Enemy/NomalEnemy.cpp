@@ -27,6 +27,8 @@ EnemyMotion g_EnemyMotion = { 0 };
 
 void InitNomalEnemy()
 {
+	g_NomalEnemyData.active = false;
+
 	g_NomalEnemyData.pos.x = 0;
 	g_NomalEnemyData.pos.y = 0;
 	g_NomalEnemyData.move.x = 0;
@@ -48,8 +50,8 @@ void CreateNomalEnemy(VECTOR pos)
 void LoadNomalEnemy()
 {
 	//‰æ‘œ
-	g_EnemyMotion.walkR = LoadGraph("Data/Enemy/EnemyR.png");
-	g_EnemyMotion.walkL = LoadGraph("Data/Enemy/EnemyL.png");
+	g_EnemyMotion.walkR = LoadGraph("Data/Enemy/Enemy_Black_R.png");
+	g_EnemyMotion.walkL = LoadGraph("Data/Enemy/Enemy_Black_L.png");
 	g_EnemyMotion.frozenR = LoadGraph("Data/Enemy/EnemyFrozenR.png");
 	g_EnemyMotion.frozenL = LoadGraph("Data/Enemy/EnemyFrozenL.png");
 }

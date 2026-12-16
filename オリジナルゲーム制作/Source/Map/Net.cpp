@@ -45,6 +45,7 @@ void DrawNet()
 
 void FinNet()
 {
+
 }
 
 NetData* CreateNet(MapChipType type, VECTOR pos)

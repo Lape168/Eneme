@@ -95,11 +95,13 @@ void UpdatePlayScene()
 	CheckMapNomalEnemyCollision();
 	//ソード敵とマップの当たり判定
 	CheckMapSwordEnemyCollision();
+	//ミラー敵とマップの当たり判定
+	CheckMapMirrorEnemyCollision();
 
 	//剣を更新
 	UpdateSword();
 
-	// 当たり判定
+	// その他当たり判定
 	CheckCollision();
 }
 

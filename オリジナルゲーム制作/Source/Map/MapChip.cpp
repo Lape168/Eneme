@@ -9,6 +9,7 @@
 #include "Key.h"
 #include "../Enemy/NomalEnemy.h"
 #include "../Enemy/SwordEnemy.h"
+#include "../Enemy/MirrorEnemy.h"
 
 MapChipData g_MapChip[MAP_CHIP_Y_NUM][MAP_CHIP_X_NUM] = { 0 };
 
@@ -77,6 +78,9 @@ void CreateMap()
 				break;
 			case ENEMY_SWORD_POSITION:
 				CreateSwordEnemy(pos);
+				break;
+			case ENEMY_MIRROR_POSITION:
+				CreateMirrorEnemy(pos);
 				break;
 			}
 		}

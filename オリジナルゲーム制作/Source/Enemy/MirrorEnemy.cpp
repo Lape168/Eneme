@@ -27,6 +27,8 @@ MirrorEnemyMotion g_MirrorEnemyMotion = { 0 };
 
 void InitMirrorEnemy()
 {
+	g_MirrorEnemyData.active = false;
+
 	g_MirrorEnemyData.pos.x = 0;
 	g_MirrorEnemyData.pos.y = 0;
 	g_MirrorEnemyData.move.x = 0;
@@ -48,14 +50,16 @@ void CreateMirrorEnemy(VECTOR pos)
 void LoadMirrorEnemy()
 {
 	//âÊëú
-	g_MirrorEnemyMotion.walkR = LoadGraph("Data/Enemy/EnemyR.png");
-	g_MirrorEnemyMotion.walkL = LoadGraph("Data/Enemy/EnemyL.png");
+	g_MirrorEnemyMotion.walkR = LoadGraph("Data/Enemy/Enemy_Mirror_R.png");
+	g_MirrorEnemyMotion.walkL = LoadGraph("Data/Enemy/Enemy_Mirror_L.png");
 	g_MirrorEnemyMotion.frozenR = LoadGraph("Data/Enemy/EnemyFrozenR.png");
 	g_MirrorEnemyMotion.frozenL = LoadGraph("Data/Enemy/EnemyFrozenL.png");
 }
 
 void StepMirrorEnemy()
 {
+	if (!g_MirrorEnemyData.active) return;
+
 	g_MirrorEnemyData.move.x = 0.0f;
 
 	//èdóÕ
@@ -79,6 +83,8 @@ void StepMirrorEnemy()
 
 void UpdateMirrorEnemy()
 {
+	if (!g_MirrorEnemyData.active) return;
+
 	PlayerData* player = GetPlayer();
 	PlayerData* prevplayer = GetPrevPlayer();
 
@@ -202,6 +208,8 @@ void UpdateMirrorEnemy()
 
 void DrawMirrorEnemy()
 {
+	if (!g_MirrorEnemyData.active) return;
+
 	PlayerData* player = GetPlayer();
 
 	float imageWidth = 60;

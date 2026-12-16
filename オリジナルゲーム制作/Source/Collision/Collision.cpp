@@ -654,7 +654,7 @@ void CheckCollision()
 	CheckPlayerHitSword();
 	//剣とネットの当たり判定
 	CheckSwordHitNet();
-	//鍵とプレイ当たり判定
+	//鍵とプレイヤー当たり判定
 	CheckKeyHitPlayer();
 	//プレイヤーとゴールの当たり判定
 	CheckGoalHitPlayer();

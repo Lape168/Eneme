@@ -27,6 +27,8 @@ SwordEnemyMotion g_EnemyMotion = { 0 };
 
 void InitSwordEnemy()
 {
+	g_SwordEnemyData.active = false;
+
 	g_SwordEnemyData.pos.x = 0;
 	g_SwordEnemyData.pos.y = 0;
 	g_SwordEnemyData.move.x = 0;
@@ -59,6 +61,8 @@ void LoadSwordEnemy()
 
 void StepSwordEnemy()
 {
+	if (!g_SwordEnemyData.active) return;
+
 	g_SwordEnemyData.move.x = 0.0f;
 
 	//èdóÕ

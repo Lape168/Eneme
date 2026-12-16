@@ -9,6 +9,8 @@ EnemyData* g_SwordEnemy = nullptr;
 
 void InitSword()
 {
+	g_SwordData.active = false;
+
 	g_SwordData.pos.x = 0;
 	g_SwordData.pos.y = 0;
 	g_SwordData.move.x = 0;
