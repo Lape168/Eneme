@@ -53,8 +53,8 @@ void CreateSwordEnemy(VECTOR pos)
 void LoadSwordEnemy()
 {
 	//‰æ‘œ
-	g_EnemyMotion.walkR = LoadGraph("Data/Enemy/EnemyR.png");
-	g_EnemyMotion.walkL = LoadGraph("Data/Enemy/EnemyL.png");
+	g_EnemyMotion.walkR = LoadGraph("Data/Enemy/Enemy_PurPle_R.png");
+	g_EnemyMotion.walkL = LoadGraph("Data/Enemy/Enemy_PurPle_L.png");
 	g_EnemyMotion.frozenR = LoadGraph("Data/Enemy/EnemyFrozenR.png");
 	g_EnemyMotion.frozenL = LoadGraph("Data/Enemy/EnemyFrozenL.png");
 }

@@ -7,10 +7,15 @@
 #include "../../Bullet/BulletManager.h"
 #include "../../Enemy/EnemyManager.h"
 #include "../../Weapon/Sword.h"
+#include "../../Sound/SoundManager.h"
+#include "../../BackGround/BackGround.h"
 
 
 void InitPlayScene()
 {
+	//背景初期化
+	InitBackGround();
+
 	// プレイヤー初期化
 	InitPlayer();
 
@@ -32,6 +37,9 @@ void InitPlayScene()
 
 void LoadPlayScene()
 {
+	//背景ロード
+	LoadBackGround("Data/BackGround/BackGround.png", BACK_GROUND_LAYER_1);
+
 	// プレイヤーロード
 	LoadPlayer();
 
@@ -58,10 +66,16 @@ void StartPlayScene()
 
 	//敵を開始
 	StartEnemy();
+
+	//BGM再生
+	PlayBGM(BGM_PLAY);
 }
 
 void StepPlayScene()
 {
+	//背景ステップ
+	StepBackGround();
+
 	// プレイヤーステップ
 	StepPlayer();
 
@@ -80,7 +94,9 @@ void StepPlayScene()
 
 void UpdatePlayScene()
 {
-	// マップ更新
+	//背景更新
+	UpdateBackGround();
+
 	// プレイヤー更新
 	UpdatePlayer();
 	// プレイヤーとマップの当たり判定
@@ -107,6 +123,9 @@ void UpdatePlayScene()
 
 void DrawPlayScene()
 {
+	//背景描画
+	DrawBackGround();
+
 	// マップ描画
 	DrawMap();
 
@@ -128,6 +147,9 @@ void DrawPlayScene()
 
 void FinPlayScene()
 {
+	//背景終了
+	FinBackGround();
+
 	// マップ終了
 	FinMap();
 
@@ -142,4 +164,7 @@ void FinPlayScene()
 
 	//剣を終了
 	FinSword();
+
+	// BGM停止
+	StopBGM(BGM_PLAY);
 }

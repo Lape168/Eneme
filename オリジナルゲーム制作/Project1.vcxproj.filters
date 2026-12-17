@@ -52,6 +52,12 @@
     <Filter Include="Source\Scene\Result">
       <UniqueIdentifier>{c0290b79-8ba0-44a0-b7c0-852b5a362ae0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\UI">
+      <UniqueIdentifier>{0ce751bd-3f90-4f60-a32e-266a2bc3ab22}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Sound">
+      <UniqueIdentifier>{36650bb0-10f7-44a5-a6ce-7076d19c4a61}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -131,6 +137,15 @@
     </ClCompile>
     <ClCompile Include="Source\Enemy\MirrorEnemy.cpp">
       <Filter>Source\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\Image.cpp">
+      <Filter>Source\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\UI\Text.cpp">
+      <Filter>Source\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Sound\SoundManager.cpp">
+      <Filter>Source\Sound</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -220,6 +235,15 @@
     </ClInclude>
     <ClInclude Include="Source\Enemy\MirrorEnemy.h">
       <Filter>Source\Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\Text.h">
+      <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\Image.h">
+      <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Sound\SoundManager.h">
+      <Filter>Source\Sound</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

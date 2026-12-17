@@ -160,6 +160,9 @@
     <ClCompile Include="Source\Scene\Result\Result.cpp" />
     <ClCompile Include="Source\Scene\SceneManager.cpp" />
     <ClCompile Include="Source\Scene\Title\TitleScene.cpp" />
+    <ClCompile Include="Source\Sound\SoundManager.cpp" />
+    <ClCompile Include="Source\UI\Image.cpp" />
+    <ClCompile Include="Source\UI\Text.cpp" />
     <ClCompile Include="Source\Weapon\Sword.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -191,6 +194,9 @@
     <ClInclude Include="Source\Scene\Result\Result.h" />
     <ClInclude Include="Source\Scene\SceneManager.h" />
     <ClInclude Include="Source\Scene\Title\TitleScene.h" />
+    <ClInclude Include="Source\Sound\SoundManager.h" />
+    <ClInclude Include="Source\UI\Image.h" />
+    <ClInclude Include="Source\UI\Text.h" />
     <ClInclude Include="Source\Weapon\Sword.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
