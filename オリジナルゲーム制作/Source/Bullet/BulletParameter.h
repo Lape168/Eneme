@@ -22,7 +22,8 @@ enum BulletCollisionTag
 // 直線弾の種類
 enum StraightBulletType
 {
-	STRAIGHT_BULLET_TYPE_PLAYER,	// プレイヤーの通常弾
+	STRAIGHT_BULLET_TYPE_PLAYER_FROZEN,	// プレイヤーのカチコチ弾
+	STRAIGHT_BULLET_TYPE_PLAYER_MELT,	//プレイヤーのメルト弾
 	STRAIGHT_BULLET_TYPE_ENEMY,		// 敵が撃つ弾
 	STRAIGHT_BULLET_TYPE_MAX,
 };

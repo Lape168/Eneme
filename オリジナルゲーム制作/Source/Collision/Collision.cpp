@@ -480,7 +480,15 @@ void CheckPlayerBulletHitNomalEnemy()
 		{
 			if (bulletbottom > nomalenemytop && bullettop < nomalenemybottom)
 			{
-				BulletHitNomalEnemy();
+ 				if (STRAIGHT_BULLET_TYPE_PLAYER_FROZEN == true)
+				{
+					FrozenBulletHitNomalEnemy();
+				}
+				else
+				{
+					MeltBulletFrozenNomalEnemy();
+				}
+				
 			}
 		}
 	}
@@ -507,7 +515,15 @@ void CheckPlayerBulletHitSwordEnemy()
 		{
 			if (bulletbottom > swordenemytop && bullettop < swordenemybottom)
 			{
-				BulletHitSwordEnemy();
+				if (STRAIGHT_BULLET_TYPE_PLAYER_FROZEN)
+				{
+					FrozenBulletHitSwordEnemy();
+				}
+				else
+				{
+					
+				}
+				
 			}
 		}
 	}

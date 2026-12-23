@@ -21,7 +21,8 @@ struct PlayerData
 	bool isFire;
 	int hasKey;									//鍵を何個持っているか
 
-	int bulletInterval;							// 銃のインターバル
+	int frozenbulletInterval;					// カチコチ銃のインターバル
+	int meltbulletInterval;						// メルト銃のインターバル
 	int height;									// 縦幅
 	int width;									// 横幅
 	VECTOR pos;									// 座標

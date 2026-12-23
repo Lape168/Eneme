@@ -42,7 +42,7 @@ void InitPlayer()
 	g_PlayerData.pos.y = PLAYER_DEFAULT_POS_Y;
 	g_PlayerData.move.x = 0.0f;
 	g_PlayerData.move.y = 0.0f;
-	g_PlayerData.bulletInterval = 0;
+	g_PlayerData.frozenbulletInterval = 0;
 	g_PlayerData.hasKey = 0;
 	g_PlayerData.active = false;
 
@@ -94,9 +94,9 @@ void StepPlayer()
 	}
 
 	//弾のインターバルの時間を減らす
-	if (g_PlayerData.bulletInterval > 0)
+	if (g_PlayerData.frozenbulletInterval > 0)
 	{
-		g_PlayerData.bulletInterval--;
+		g_PlayerData.frozenbulletInterval--;
 	}
 
 	// 左入力
@@ -128,27 +128,65 @@ void StepPlayer()
 		bulletbox.width = PLAYER_BULLET_BOX_COLLISION_WIDTH;
 		bulletbox.height = PLATER_BULLET_BOX_COLLISION_HEIGHT;
 
-		if (g_PlayerData.bulletInterval <= 0)
+		if (g_PlayerData.frozenbulletInterval <= 0)
 		{
 			if (player->active)
 			{
 				if (g_PlayerData.isTurn == true)
 				{
-					RequestFireBullet(STRAIGHT_BULLET_TYPE_PLAYER, PLAYER_BULLET_LIFE, fireRX - 20, fireRY - 15, -PLAYER_BULLET_SPEED_X,
+					RequestFireBullet(STRAIGHT_BULLET_TYPE_PLAYER_FROZEN, PLAYER_BULLET_LIFE, fireRX - 20, fireRY - 15, -PLAYER_BULLET_SPEED_X,
 						PLAYER_BULLET_SPEED_Y, bulletbox, BULLET_COLLISION_TAG_PLAYER);
 					g_PlayerData.isFire = true;
 				}
 				if (!g_PlayerData.isTurn)
 				{
-					RequestFireBullet(STRAIGHT_BULLET_TYPE_PLAYER, PLAYER_BULLET_LIFE, fireRX, fireRY - 15, PLAYER_BULLET_SPEED_X,
+					RequestFireBullet(STRAIGHT_BULLET_TYPE_PLAYER_FROZEN, PLAYER_BULLET_LIFE, fireRX, fireRY - 15, PLAYER_BULLET_SPEED_X,
 						PLAYER_BULLET_SPEED_Y, bulletbox, BULLET_COLLISION_TAG_PLAYER);
 					g_PlayerData.isFire = true;
 				}
 			}
 			// インターバル設定
-			g_PlayerData.bulletInterval = PLAYER_BULLET_INTERVAL;
+			g_PlayerData.frozenbulletInterval = PLAYER_BULLET_INTERVAL;
 		}
 
+	}
+
+	//Xキー入力
+	if (IsInputKey(KEY_X))
+	{
+		g_PlayerData.isAtk = true;
+		PlayerData* player = GetPlayer();
+
+		float fireRX = g_PlayerData.pos.x + PLAYER_BULLET_OFFSET_R_X;
+		float fireRY = g_PlayerData.pos.y + PLAYER_BULLET_OFFSET_R_Y;
+		float fireLX = g_PlayerData.pos.x + PLAYER_BULLET_OFFSET_L_X;
+		float fireLY = g_PlayerData.pos.y + PLAYER_BULLET_OFFSET_L_Y;
+
+		BoxCollision bulletbox = { 0 };
+
+		bulletbox.width = PLAYER_BULLET_BOX_COLLISION_WIDTH;
+		bulletbox.height = PLATER_BULLET_BOX_COLLISION_HEIGHT;
+
+		if (g_PlayerData.frozenbulletInterval <= 0)
+		{
+			if (player->active)
+			{
+				if (g_PlayerData.isTurn == true)
+				{
+					RequestFireBullet(STRAIGHT_BULLET_TYPE_PLAYER_MELT, PLAYER_BULLET_LIFE, fireRX - 20, fireRY - 15, -PLAYER_BULLET_SPEED_X,
+						PLAYER_BULLET_SPEED_Y, bulletbox, BULLET_COLLISION_TAG_PLAYER);
+					g_PlayerData.isFire = true;
+				}
+				if (!g_PlayerData.isTurn)
+				{
+					RequestFireBullet(STRAIGHT_BULLET_TYPE_PLAYER_MELT, PLAYER_BULLET_LIFE, fireRX, fireRY - 15, PLAYER_BULLET_SPEED_X,
+						PLAYER_BULLET_SPEED_Y, bulletbox, BULLET_COLLISION_TAG_PLAYER);
+					g_PlayerData.isFire = true;
+				}
+			}
+			// インターバル設定
+			g_PlayerData.frozenbulletInterval = PLAYER_BULLET_INTERVAL;
+		}
 	}
 	//スペース入力
 	if (IsTriggerKey(KEY_SPACE) && !g_PlayerData.isAir)

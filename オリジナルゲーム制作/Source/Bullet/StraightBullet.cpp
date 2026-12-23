@@ -44,9 +44,12 @@ void StartStraightBullet()
 void LoadStraightBullet()
 {
 	// ƒvƒŒƒCƒ„[’Êí’e
-	int handle = 0;
-	handle = LoadGraph("Data/Bullet/Bullet.png");
-	g_BulletHandle[STRAIGHT_BULLET_TYPE_PLAYER] = handle;
+	int fhandle = 0;
+	int mhandle = 0;
+	fhandle = LoadGraph("Data/Bullet/Bullet.png");
+	mhandle = LoadGraph("Data/Map/Key.png");
+	g_BulletHandle[STRAIGHT_BULLET_TYPE_PLAYER_FROZEN] = fhandle;
+	g_BulletHandle[STRAIGHT_BULLET_TYPE_PLAYER_MELT] = mhandle;
 }
 
 void StepStraightBullet()
@@ -95,6 +98,7 @@ void DrawStraightBullet()
 		if (!bullet->active) continue;
 
 		DrawGraph((int)bullet->pos.x, (int)bullet->pos.y, bullet->handle, TRUE);
+
 	}
 }
 

@@ -36,13 +36,17 @@ void DrawKey()
 {
 	// スクロールのためカメラを取得
 	CameraData camera = GetCamera();
-
 	KeyData* key = g_Key;
+	
 	for (int i = 0; i < BLOCK_MAX; i++, key++)
 	{
+		float imageWidth = 20;
+		float imageHeight = 43;
+		float drawKeyX = key->pos.x + (MAP_CHIP_WIDTH / 2.0f) - (imageWidth / 2.0f);
+		float drawKeyY = key->pos.y + MAP_CHIP_HEIGHT - imageHeight;
 		if (key->active)
 		{
-			DrawGraph((int)(key->pos.x - camera.pos.x), (int)(key->pos.y - camera.pos.y), key->handle, TRUE);
+			DrawGraph((int)(drawKeyX), (int)(drawKeyY), key->handle, TRUE);
 		}
 	}
 }

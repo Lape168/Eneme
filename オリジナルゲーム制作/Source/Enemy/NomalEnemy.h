@@ -30,4 +30,5 @@ void NomalEnemyHitNetX(MapChipData mapChipData);
 void NomalEnemyHitNetY(MapChipData mapChipData);
 
 
-void BulletHitNomalEnemy();
+void FrozenBulletHitNomalEnemy();
+void MeltBulletFrozenNomalEnemy();

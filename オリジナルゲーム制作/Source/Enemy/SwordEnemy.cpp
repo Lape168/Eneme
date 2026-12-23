@@ -90,28 +90,28 @@ void UpdateSwordEnemy()
 	float diffy = player->pos.y - prevplayer->pos.y;
 
 	//ƒvƒŒƒCƒ„[‚Æ“¯‚¶“®‚«‚ð‚³‚¹‚éˆ— + “€‚Á‚Ä‚¢‚½‚ç“®‚«‚ð0‚É
-	if (IsInputKey(KEY_LEFT))
-	{
-		if (!g_SwordEnemyData.frozen)
-		{
-			g_SwordEnemyData.move.x = diffx / 3;
-		}
-		else
-		{
-			g_SwordEnemyData.move.x = 0;
-		}
-	}
-	if (IsInputKey(KEY_RIGHT))
-	{
-		if (!g_SwordEnemyData.frozen)
-		{
-			g_SwordEnemyData.move.x = diffx / 3;
-		}
-		else
-		{
-			g_SwordEnemyData.move.x = 0;
-		}
-	}
+	//if (IsInputKey(KEY_LEFT))
+	//{
+	//	if (!g_SwordEnemyData.frozen)
+	//	{
+	//		g_SwordEnemyData.move.x = diffx / 3;
+	//	}
+	//	else
+	//	{
+	//		g_SwordEnemyData.move.x = 0;
+	//	}
+	//}
+	//if (IsInputKey(KEY_RIGHT))
+	//{
+	//	if (!g_SwordEnemyData.frozen)
+	//	{
+	//		g_SwordEnemyData.move.x = diffx / 3;
+	//	}
+	//	else
+	//	{
+	//		g_SwordEnemyData.move.x = 0;
+	//	}
+	//}
 
 	if (IsTriggerKey(KEY_SPACE) && !g_SwordEnemyData.isAir)
 	{
@@ -127,9 +127,9 @@ void UpdateSwordEnemy()
 
 	float dir = player->pos.x - g_SwordEnemyData.pos.x;
 
-	float min = fabs(dir) < SWORD_ENEMY_MOVE_SPEED / 3 ?
+	float min = fabs(dir) < SWORD_ENEMY_MOVE_SPEED / 3.5f ?
 		fabs(dir) :
-		SWORD_ENEMY_MOVE_SPEED / 3;
+		SWORD_ENEMY_MOVE_SPEED / 3.5f;
 
 	//Ž©“®’Ç”ö
 	if (dir > 0)
@@ -410,11 +410,16 @@ void SwordEnemyHitPlayer()
 	g_SwordEnemyData.active = false;
 }
 
-void BulletHitSwordEnemy()
+void FrozenBulletHitSwordEnemy()
 {
 	if (g_SwordEnemyData.frozenTime >= 0)
 	{
 		g_SwordEnemyData.frozen = true;
 	}
 	g_SwordEnemyData.frozenTime = SWORD_ENEMY_FROZEN_TIME;
+}
+
+void MeltBulletHitSwordEnemy()
+{
+
 }

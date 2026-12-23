@@ -131,9 +131,9 @@ void UpdateNomalEnemy()
 	//ŒvŽZ
 	float dir = player->pos.x - g_NomalEnemyData.pos.x;
 
-	float min = fabs(dir) < NOMAL_ENEMY_MOVE_SPEED / 5 ?
+	float min = fabs(dir) < NOMAL_ENEMY_MOVE_SPEED / 2 ?
 		fabs(dir) :
-		NOMAL_ENEMY_MOVE_SPEED / 5;
+		NOMAL_ENEMY_MOVE_SPEED / 2;
 
 	//Ž©“®’Ç”ö
 	if (dir > 0)
@@ -415,11 +415,18 @@ void NomalEnemyHitPlayer()
 	g_NomalEnemyData.active = false;
 }
 
-void BulletHitNomalEnemy()
+void FrozenBulletHitNomalEnemy()
 {
 	if (g_NomalEnemyData.frozenTime >= 0)
 	{
 		g_NomalEnemyData.frozen = true;
 	}
+	g_NomalEnemyData.frozenTime = NOMAL_ENEMY_FROZEN_TIME;
+}
+
+void MeltBulletFrozenNomalEnemy()
+{
+	g_NomalEnemyData.frozen = false;
+
 	g_NomalEnemyData.frozenTime = NOMAL_ENEMY_FROZEN_TIME;
 }
